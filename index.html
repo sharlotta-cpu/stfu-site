@@ -1,0 +1,1374 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>STFU Store</title>
+<meta name="description" content="STFU — contemporary streetwear. Коллекция FW26 «Silence is loud». Доставка по России, Беларуси, Казахстану, Армении, Узбекистану и Кыргызстану.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: dark gallery-white-space storefront; one giant wordmark, products as large studio plates, bordeaux used only for signals */
+:root{
+  --ink:#0b0a0a; --ink-2:#131112; --ink-3:#1c191a; --ink-4:#262223;
+  --bone:#ece6e0; --bone-2:#c9c2bc; --mute:#8b8381; --line:rgba(236,230,224,.12); --line-2:rgba(236,230,224,.24);
+  --wine:#6e1423; --wine-hi:#a3243a; --ok:#7fae8a; --warn:#d8a25a;
+  --f-disp:"Archivo","Arial Black",Impact,sans-serif;
+  --f-body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --hh:68px; --ease:cubic-bezier(.2,.7,.1,1);
+  --gut-l:max(clamp(16px,4vw,56px),env(safe-area-inset-left,0px));
+  --gut-r:max(clamp(16px,4vw,56px),env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:1px solid var(--bone);outline-offset:3px}
+::selection{background:var(--wine);color:var(--bone)}
+.wrap{max-width:1480px;margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:0}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.h-sec{font-family:var(--f-disp);font-stretch:125%;font-weight:800;font-size:clamp(34px,6.2vw,96px);line-height:.88;letter-spacing:-.035em;text-transform:uppercase;margin:0;text-wrap:balance}
+.h-sec em{font-style:normal;font-weight:300;color:var(--bone-2)}
+.h-page{font-family:var(--f-disp);font-stretch:125%;font-weight:800;font-size:clamp(40px,8vw,128px);line-height:.85;letter-spacing:-.04em;text-transform:uppercase;margin:0}
+.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:var(--bone-2);max-width:60ch;margin:0}
+.link{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--line-2);padding-bottom:4px;transition:border-color .3s}
+.link:hover{border-color:var(--bone)}
+.sym{display:inline-block;vertical-align:middle}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:54px;padding:0 30px;font-family:var(--f-disp);font-stretch:112%;font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;background:var(--bone);color:var(--ink);border:1px solid var(--bone);overflow:hidden;isolation:isolate;transition:color .4s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .45s var(--ease);z-index:-1}
+.btn:hover{color:var(--bone)}
+.btn:hover::before{transform:translateY(0)}
+.btn.ghost{background:transparent;color:var(--bone);border-color:var(--line-2)}
+.btn.ghost::before{background:var(--bone)}
+.btn.ghost:hover{color:var(--ink)}
+.btn.wine{background:var(--wine);border-color:var(--wine);color:var(--bone)}
+.btn.wine::before{background:var(--bone)}
+.btn.wine:hover{color:var(--ink)}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn[disabled]::before{display:none}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+.hdr.solid{background:rgba(11,10,10,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+.hdr-in{height:var(--hh);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.nav-l,.nav-r{display:flex;align-items:center;gap:28px}
+.nav-r{justify-content:flex-end;gap:18px}
+.nav-l a,.nav-r .nl{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone-2);transition:color .2s}
+.nav-l a:hover,.nav-l a.on{color:var(--bone)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-disp);font-stretch:125%;font-weight:900;font-size:26px;letter-spacing:-.05em;line-height:1}
+.logo .sym{width:22px;height:22px}
+.icon-btn{position:relative;width:38px;height:38px;display:grid;place-items:center;color:var(--bone)}
+.icon-btn svg{width:21px;height:21px}
+.count{position:absolute;top:3px;right:0;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--wine-hi);color:var(--bone);font:500 10px/16px var(--f-mono);text-align:center}
+.count:empty,.count[data-n="0"]{display:none}
+.ctry{appearance:none;-webkit-appearance:none;background:transparent;border:1px solid var(--line);padding:7px 10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;color:var(--bone-2);cursor:pointer}
+.ctry option{background:var(--ink-2);color:var(--bone)}
+.menu-btn{display:none}
+@media (max-width:900px){
+  .nav-l{display:none}
+  .menu-btn{display:grid}
+  .hdr-in{grid-template-columns:auto 1fr auto}
+  .logo{justify-self:center}
+  .nav-r{gap:6px}
+  .ctry{display:none}
+}
+.mmenu{position:fixed;inset:0;z-index:70;background:var(--ink);padding:calc(env(safe-area-inset-top,0px) + 80px) var(--gut-r) calc(env(safe-area-inset-bottom,0px) + 32px) var(--gut-l);display:flex;flex-direction:column;gap:6px;transform:translateY(-100%);transition:transform .55s var(--ease);visibility:hidden}
+.mmenu.open{transform:none;visibility:visible}
+.mmenu a.big{font-family:var(--f-disp);font-stretch:125%;font-weight:800;font-size:clamp(36px,11vw,64px);letter-spacing:-.04em;text-transform:uppercase;line-height:1.05}
+.mmenu .sub{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:auto;padding-top:28px;border-top:1px solid var(--line)}
+.mmenu .sub a{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--bone-2)}
+.mmenu-close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 15px);right:var(--gut-r)}
+
+main{padding-top:calc(var(--hh) + env(safe-area-inset-top,0px));min-height:70vh;animation:pagein .7s var(--ease) both}
+main.is-home{padding-top:0}
+@keyframes pagein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* hero */
+.hero{position:relative;min-height:clamp(620px,94vh,980px);overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(60% 55% at 70% 48%,rgba(110,20,35,.42),transparent 70%),var(--ink)}
+.hero-ui{position:relative;z-index:3;flex:1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:calc(var(--hh) + env(safe-area-inset-top,0px) + clamp(28px,6vh,72px));padding-bottom:clamp(160px,24vw,330px)}
+.hero-copy{display:flex;flex-direction:column;gap:26px;align-self:start;max-width:560px}
+.hero-title{font-family:var(--f-disp);font-stretch:125%;font-weight:300;font-size:clamp(40px,5.6vw,92px);line-height:.9;letter-spacing:-.045em;text-transform:uppercase;margin:0}
+.hero-title b{font-weight:900;display:block}
+.hero-copy p{margin:0;color:var(--bone-2);max-width:42ch;font-size:16px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap}
+.hero-meta div{display:flex;flex-direction:column;gap:2px}
+.hero-meta span{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.hero-meta strong{font-family:var(--f-mono);font-weight:500;font-size:13px}
+.hero-art{position:absolute;z-index:2;right:max(2vw,var(--gut-r));bottom:clamp(30px,6vw,90px);width:min(46vw,680px);aspect-ratio:4/5;animation:artin 1.4s .25s var(--ease) both}
+.hero-art svg{width:100%;height:100%;display:block;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
+@keyframes artin{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+.hero-wm{position:absolute;z-index:1;left:0;right:0;bottom:-.13em;display:flex;justify-content:center;font-family:var(--f-disp);font-stretch:125%;font-weight:900;font-size:clamp(120px,30.5vw,560px);line-height:.8;letter-spacing:-.07em;color:var(--bone);user-select:none;white-space:nowrap}
+.hero-wm span{display:inline-block;animation:rise 1.1s var(--ease) both}
+.hero-wm span:nth-child(2){animation-delay:.07s}.hero-wm span:nth-child(3){animation-delay:.14s}.hero-wm span:nth-child(4){animation-delay:.21s}
+@keyframes rise{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.hero-side{position:absolute;z-index:3;right:var(--gut-r);top:calc(var(--hh) + env(safe-area-inset-top,0px) + 30px);writing-mode:vertical-rl;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+@media (max-width:900px){
+  .hero{min-height:0}
+  .hero-ui{grid-template-columns:1fr;padding-bottom:0}
+  .hero-art{position:relative;right:auto;bottom:auto;width:min(86vw,460px);margin:-10px auto 0;}
+  .hero-wm{position:relative;bottom:auto;margin-top:-.42em;font-size:34vw;margin-bottom:-.1em}
+  .hero-side{display:none}
+}
+
+.marquee{background:var(--wine);color:var(--bone);overflow:hidden;white-space:nowrap;border-block:1px solid rgba(0,0,0,.3)}
+.marquee-track{display:inline-flex;animation:mq 38s linear infinite;padding-block:13px}
+.marquee span{font-family:var(--f-mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:0 28px;display:inline-flex;align-items:center;gap:28px}
+.marquee span::after{content:"";width:6px;height:6px;border:1px solid currentColor;border-radius:50%}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+.sec{padding-block:clamp(72px,11vw,160px)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,64px)}
+.sec-head > div{display:flex;flex-direction:column;gap:18px}
+.newcol-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.newcol-big{position:relative;display:block;overflow:hidden;background:var(--ink-2)}
+.newcol-big svg{display:block;width:100%;height:100%;transition:transform 1.2s var(--ease)}
+.newcol-big:hover svg{transform:scale(1.03)}
+.newcol-cap{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.newcol-cap h3{margin:0;font-family:var(--f-disp);font-stretch:125%;font-weight:800;font-size:clamp(22px,2.6vw,36px);letter-spacing:-.03em;text-transform:uppercase;line-height:.95}
+.newcol-side{display:grid;grid-template-rows:auto auto 1fr;gap:16px}
+.newcol-side .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.newcol-note{border-top:1px solid var(--line);padding-top:22px;display:flex;flex-direction:column;gap:16px}
+.newcol-note p{margin:0;color:var(--bone-2);max-width:48ch}
+@media (max-width:900px){.newcol-grid{grid-template-columns:1fr}}
+
+/* product cards */
+.grid-p{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 16px}
+@media (max-width:1100px){.grid-p{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){.grid-p{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 10px}}
+.card{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ph{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--ink-2);max-width:100%}
+.ph svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .6s var(--ease),transform 1s var(--ease)}
+.ph .alt{opacity:0}
+@media (hover:hover){.card:hover .ph .alt{opacity:1}.card:hover .ph svg{transform:scale(1.035)}}
+.badges{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;z-index:2}
+.badge{font:500 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 8px;background:var(--ink);color:var(--bone)}
+.badge.wine{background:var(--wine)}
+.badge.light{background:var(--bone);color:var(--ink)}
+.heart{position:absolute;right:8px;top:8px;z-index:2;width:38px;height:38px;display:grid;place-items:center;color:var(--ink);transition:transform .3s var(--ease)}
+.heart svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.heart.on svg{fill:var(--wine-hi);stroke:var(--wine-hi)}
+.heart:hover{transform:scale(1.12)}
+.ph.on-dark .heart{color:var(--bone)}
+.card-meta{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card-name{font-family:var(--f-disp);font-stretch:110%;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;line-height:1.3}
+.card-sub{font-size:12.5px;color:var(--mute);margin-top:3px}
+.card-price{font-family:var(--f-mono);font-size:13px;white-space:nowrap;text-align:right}
+.card-price s{display:block;color:var(--mute);font-size:11px}
+.card-sizes{display:flex;gap:8px;flex-wrap:wrap;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;color:var(--bone-2)}
+.card-sizes .x{color:var(--ink-4);text-decoration:line-through}
+.soldout .ph svg{filter:grayscale(.6) brightness(.8)}
+
+/* lookbook strip */
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,26vw);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin;scrollbar-color:var(--ink-4) transparent;cursor:grab}
+.strip > *{scroll-snap-align:start}
+.look{display:flex;flex-direction:column;gap:12px}
+.look .pic{aspect-ratio:5/7;overflow:hidden;background:var(--ink-2);max-width:100%}
+.look .pic svg{width:100%;height:100%;display:block;transition:transform 1.2s var(--ease)}
+.look:hover .pic svg{transform:scale(1.04)}
+.look-cap{display:flex;justify-content:space-between;gap:12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--bone-2)}
+
+/* brand */
+.brand{border-top:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.brand-sym{width:clamp(120px,18vw,260px);aspect-ratio:1;color:var(--wine-hi);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.brand blockquote{margin:0;font-family:var(--f-disp);font-stretch:100%;font-weight:400;font-size:clamp(26px,3.6vw,54px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.brand blockquote b{font-weight:800;font-stretch:125%}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;border-top:1px solid var(--line);padding-top:24px}
+.facts div{display:flex;flex-direction:column;gap:6px}
+.facts strong{font-family:var(--f-disp);font-stretch:125%;font-weight:700;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.03em}
+.facts span{font-size:13px;color:var(--mute)}
+@media (max-width:720px){.brand{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+
+/* newsletter */
+.news{background:var(--bone);color:var(--ink)}
+.news .wrap{padding-block:clamp(64px,9vw,128px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.news .h-sec{color:var(--ink)}
+.news .h-sec em{color:var(--wine)}
+.news p{margin:0 0 22px;color:#4a4443;max-width:44ch}
+.news form{display:flex;border-bottom:2px solid var(--ink)}
+.news input{flex:1;min-width:0;background:transparent;border:0;padding:16px 0;font-size:18px;color:var(--ink);outline:none}
+.news input::placeholder{color:#8a8280}
+.news button{font-family:var(--f-disp);font-stretch:112%;font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);padding:0 4px 0 16px}
+.news small{display:block;margin-top:12px;font-size:12px;color:#6d6563}
+@media (max-width:820px){.news .wrap{grid-template-columns:1fr}}
+
+/* footer */
+.ftr{border-top:1px solid var(--line);padding-top:72px;overflow:hidden}
+.ftr-grid{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:32px}
+.ftr h4{margin:0 0 16px;font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.ftr ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.ftr li a,.ftr li span{font-size:14px;color:var(--bone-2);transition:color .2s}
+.ftr li a:hover{color:var(--bone)}
+.ftr-about p{margin:14px 0 0;color:var(--mute);font-size:13px;max-width:34ch}
+.ftr-wm{font-family:var(--f-disp);font-stretch:125%;font-weight:900;font-size:clamp(100px,29vw,520px);line-height:.78;letter-spacing:-.07em;text-align:center;color:transparent;-webkit-text-stroke:1px var(--line-2);margin-top:56px;margin-bottom:-.12em;user-select:none;white-space:nowrap}
+.ftr-legal{border-top:1px solid var(--line);padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:var(--mute)}
+.ftr-legal a:hover{color:var(--bone)}
+@media (max-width:900px){.ftr-grid{grid-template-columns:1fr 1fr}.ftr-about{grid-column:1/-1}}
+
+/* catalog */
+.page-head{padding-block:clamp(40px,6vw,88px) clamp(28px,4vw,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.page-head > div{display:flex;flex-direction:column;gap:18px}
+.cat-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-block:1px solid var(--line);padding-block:14px;position:sticky;top:calc(var(--hh) + env(safe-area-inset-top,0px));z-index:20;background:rgba(11,10,10,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;border:1px solid transparent;color:var(--bone-2)}
+.tab:hover{color:var(--bone)}
+.tab.on{border-color:var(--bone);color:var(--bone)}
+.bar-r{display:flex;align-items:center;gap:12px}
+.sel{appearance:none;-webkit-appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23ece6e0' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line-2);padding:9px 34px 9px 12px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;color:var(--bone);cursor:pointer}
+.sel option{background:var(--ink-2)}
+.f-toggle{display:none}
+.cat-body{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-block:36px 100px}
+.filters{display:flex;flex-direction:column;gap:30px;align-self:start;position:sticky;top:calc(var(--hh) + env(safe-area-inset-top,0px) + 90px)}
+.fgroup{display:flex;flex-direction:column;gap:12px}
+.fgroup h4{margin:0;font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.chk{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--bone-2);cursor:pointer;padding:2px 0}
+.chk input{position:absolute;opacity:0;pointer-events:none}
+.chk .box{width:14px;height:14px;border:1px solid var(--line-2);flex:none;display:grid;place-items:center}
+.chk input:checked + .box{background:var(--bone);border-color:var(--bone)}
+.chk input:checked + .box::after{content:"";width:6px;height:6px;background:var(--ink)}
+.chk input:focus-visible + .box{outline:1px solid var(--bone);outline-offset:2px}
+.chk .lbl{flex:1;display:flex;align-items:center;gap:10px}
+.chk .n{font-family:var(--f-mono);font-size:11px;color:var(--mute)}
+.chk:hover{color:var(--bone)}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sz{height:40px;border:1px solid var(--line-2);font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--bone-2);transition:all .2s}
+.sz:hover{border-color:var(--bone);color:var(--bone)}
+.sz.on{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.sz:disabled{color:var(--ink-4);border-color:var(--line);cursor:not-allowed;background:linear-gradient(to top right,transparent calc(50% - .5px),var(--line) 50%,transparent calc(50% + .5px))}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--bone-2);cursor:pointer}
+.switch input{position:absolute;opacity:0}
+.switch .tr{width:36px;height:20px;border:1px solid var(--line-2);border-radius:10px;position:relative;transition:background .3s;flex:none}
+.switch .tr::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:var(--bone-2);transition:transform .3s var(--ease)}
+.switch input:checked + .tr{background:var(--wine);border-color:var(--wine)}
+.switch input:checked + .tr::after{transform:translateX(16px);background:var(--bone)}
+.switch input:focus-visible + .tr{outline:1px solid var(--bone);outline-offset:2px}
+.reset{align-self:flex-start;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line-2);padding-bottom:3px}
+.reset:hover{color:var(--bone)}
+.empty{grid-column:1/-1;padding:80px 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;color:var(--bone-2)}
+.empty h3{margin:0;font-family:var(--f-disp);font-stretch:125%;font-weight:800;font-size:28px;text-transform:uppercase;letter-spacing:-.03em;color:var(--bone)}
+@media (max-width:900px){
+  .cat-body{grid-template-columns:1fr}
+  .f-toggle{display:inline-flex}
+  .filters{position:static;display:none;border-bottom:1px solid var(--line);padding-bottom:28px}
+  .filters.open{display:flex}
+  .sizes{grid-template-columns:repeat(6,1fr)}
+}
+
+/* product */
+.pdp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);padding-block:24px 80px}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-top:24px}
+.crumbs a:hover{color:var(--bone)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gal .ph{cursor:zoom-in}
+.gal .ph:first-child{grid-column:1/-1}
+.gal-dots{display:none}
+.info{position:sticky;top:calc(var(--hh) + env(safe-area-inset-top,0px) + 24px);align-self:start;display:flex;flex-direction:column;gap:26px}
+.info h1{margin:0;font-family:var(--f-disp);font-stretch:125%;font-weight:800;font-size:clamp(30px,3.4vw,50px);line-height:.92;letter-spacing:-.035em;text-transform:uppercase}
+.info .price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;font-family:var(--f-mono);font-size:20px}
+.info .price small{font-size:12px;color:var(--mute)}
+.stock{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--bone-2)}
+.stock i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.stock.low i{background:var(--warn)}
+.stock.out i{background:var(--wine-hi)}
+.pick-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pick-head span{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pick-head button{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--line-2);padding-bottom:2px}
+.pick .sizes{grid-template-columns:repeat(6,1fr)}
+.pick .hint{font-size:12.5px;color:var(--warn);margin-top:10px;min-height:1.2em}
+.buy{display:grid;grid-template-columns:1fr 54px;gap:8px}
+.wish-btn{height:54px;border:1px solid var(--line-2);display:grid;place-items:center}
+.wish-btn svg{width:20px;height:20px;fill:none;stroke:var(--bone);stroke-width:1.6}
+.wish-btn.on svg{fill:var(--wine-hi);stroke:var(--wine-hi)}
+.perks{display:grid;gap:8px;font-size:13px;color:var(--bone-2)}
+.perks div{display:flex;gap:10px;align-items:center}
+.perks div::before{content:"";width:5px;height:5px;background:var(--wine-hi);flex:none}
+.acc{border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-family:var(--f-disp);font-stretch:112%;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-family:var(--f-mono);font-weight:400;font-size:18px;transition:transform .3s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc .body{padding:0 0 22px;color:var(--bone-2);font-size:14px}
+.acc .body p{margin:0 0 10px}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0}
+.spec dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-top:2px}
+.spec dd{margin:0}
+.care{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.care span{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line-2);padding:6px 9px}
+@media (max-width:900px){
+  .pdp{grid-template-columns:1fr}
+  .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;margin-inline:calc(-1 * var(--gut-l)) calc(-1 * var(--gut-r));scrollbar-width:none}
+  .gal::-webkit-scrollbar{display:none}
+  .gal .ph{flex:0 0 88%;scroll-snap-align:center}
+  .gal .ph:first-child{margin-left:var(--gut-l)}
+  .gal .ph:last-child{margin-right:var(--gut-r)}
+  .gal-dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+  .gal-dots i{width:18px;height:2px;background:var(--line-2)}
+  .gal-dots i.on{background:var(--bone)}
+  .info{position:static}
+}
+
+/* table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;min-width:520px;font-variant-numeric:tabular-nums}
+.t th,.t td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:14px;white-space:nowrap}
+.t th{font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:var(--ink-2)}
+.t td:first-child{font-family:var(--f-mono);font-weight:500;color:var(--bone)}
+.t td{color:var(--bone-2);font-family:var(--f-mono);font-size:13px}
+.t tr:last-child td{border-bottom:0}
+.t tr:hover td{background:var(--ink-2)}
+
+/* modal / lightbox / drawer */
+.ov{position:fixed;inset:0;z-index:90;background:rgba(5,4,4,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.ov.open{opacity:1;visibility:visible}
+.modal{position:fixed;z-index:95;left:50%;top:50%;width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;background:var(--ink-2);border:1px solid var(--line);padding:clamp(22px,4vw,40px);transform:translate(-50%,-46%);opacity:0;visibility:hidden;transition:all .45s var(--ease)}
+.modal.open{transform:translate(-50%,-50%);opacity:1;visibility:visible}
+.modal-x{position:absolute;right:14px;top:14px}
+.modal h3{margin:0 0 6px;font-family:var(--f-disp);font-stretch:125%;font-weight:800;font-size:28px;letter-spacing:-.03em;text-transform:uppercase}
+.modal p.note{color:var(--mute);font-size:13px;margin:0 0 20px}
+.lb{position:fixed;inset:0;z-index:96;background:var(--ink);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.lb.open{opacity:1;visibility:visible}
+.lb-stage{width:min(92vw,calc(86vh * .8));aspect-ratio:4/5;overflow:hidden;cursor:zoom-in;max-width:100%}
+.lb-stage svg{width:100%;height:100%;display:block;transition:transform .45s var(--ease)}
+.lb-stage.z{cursor:zoom-out}
+.lb-stage.z svg{transform:scale(2.3)}
+.lb-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:calc(env(safe-area-inset-right,0px) + 14px)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:1px solid var(--line-2);display:grid;place-items:center;font-family:var(--f-mono);background:rgba(11,10,10,.6)}
+.lb-prev{left:calc(env(safe-area-inset-left,0px) + 16px)}.lb-next{right:calc(env(safe-area-inset-right,0px) + 16px)}
+.lb-count{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);left:50%;transform:translateX(-50%);font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;color:var(--mute)}
+.drawer{position:fixed;z-index:95;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--ink-2);border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .55s var(--ease);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.drawer.open{transform:none}
+.drawer-h{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.drawer-h h3{margin:0;font-family:var(--f-disp);font-stretch:125%;font-weight:800;font-size:20px;letter-spacing:-.02em;text-transform:uppercase}
+.drawer-b{flex:1;overflow:auto;padding:8px 24px}
+.drawer-f{border-top:1px solid var(--line);padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.ship-bar{font-size:12.5px;color:var(--bone-2);display:flex;flex-direction:column;gap:8px}
+.ship-bar .bar{height:2px;background:var(--line)}
+.ship-bar .bar i{display:block;height:100%;background:var(--wine-hi);transition:width .6s var(--ease)}
+
+/* line items */
+.li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li .ph{aspect-ratio:4/5}
+.li-top{display:flex;justify-content:space-between;gap:12px}
+.li-name{font-family:var(--f-disp);font-stretch:110%;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.li-sub{font-size:12.5px;color:var(--mute);margin-top:2px}
+.li-ctrl{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line-2);height:34px}
+.qty button{width:32px;height:100%;font-family:var(--f-mono)}
+.qty button:disabled{color:var(--ink-4);cursor:not-allowed}
+.qty span{min-width:26px;text-align:center;font-family:var(--f-mono);font-size:13px}
+.li .sel{padding:7px 30px 7px 10px;height:34px}
+.rm{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-left:auto;border-bottom:1px solid transparent}
+.rm:hover{color:var(--bone);border-color:var(--line-2)}
+.sum{display:flex;flex-direction:column;gap:10px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum div span:last-child{font-family:var(--f-mono)}
+.sum .tot{border-top:1px solid var(--line);padding-top:14px;margin-top:4px;font-family:var(--f-disp);font-stretch:112%;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.02em}
+.sum .disc span:last-child{color:var(--wine-hi)}
+.sum .alt-cur{font-size:12px;color:var(--mute);justify-content:flex-end}
+.promo{display:flex;gap:8px}
+.promo input{flex:1;min-width:0}
+.promo-msg{font-size:12.5px;min-height:1.2em;margin-top:6px}
+.promo-msg.ok{color:var(--ok)}.promo-msg.err{color:var(--wine-hi)}
+
+/* forms */
+.fld{display:flex;flex-direction:column;gap:7px;min-width:0}
+.fld label{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.inp{width:100%;background:transparent;border:1px solid var(--line-2);padding:13px 14px;font-size:15px;color:var(--bone);outline:none;transition:border-color .2s;border-radius:0}
+.inp:focus{border-color:var(--bone)}
+.inp.bad{border-color:var(--wine-hi)}
+.inp::placeholder{color:var(--ink-4)}
+textarea.inp{resize:vertical;min-height:96px}
+select.inp{appearance:none;-webkit-appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23ece6e0' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center}
+select.inp option{background:var(--ink-2)}
+.err-t{font-size:12px;color:var(--wine-hi);min-height:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:600px){.row2{grid-template-columns:1fr}}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line-2);padding:15px 16px;cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--bone-2)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .dot{width:16px;height:16px;border:1px solid var(--line-2);border-radius:50%;display:grid;place-items:center}
+.opt:has(input:checked){border-color:var(--bone);background:var(--ink-3)}
+.opt:has(input:checked) .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--bone)}
+.opt:has(input:focus-visible){outline:1px solid var(--bone);outline-offset:2px}
+.opt b{font-weight:500;font-size:14.5px;display:block}
+.opt small{color:var(--mute);font-size:12.5px}
+.opt .pr{font-family:var(--f-mono);font-size:13px;white-space:nowrap}
+
+.co{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);padding-block:20px 100px}
+.co-step{display:flex;flex-direction:column;gap:18px;padding-block:28px;border-top:1px solid var(--line)}
+.co-step h3{margin:0;display:flex;gap:14px;align-items:baseline;font-family:var(--f-disp);font-stretch:125%;font-weight:800;font-size:22px;letter-spacing:-.02em;text-transform:uppercase}
+.co-step h3 span{font-family:var(--f-mono);font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--mute)}
+.co-side{position:sticky;top:calc(var(--hh) + env(safe-area-inset-top,0px) + 24px);align-self:start;background:var(--ink-2);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:18px}
+.co-side .li{grid-template-columns:64px minmax(0,1fr);padding:12px 0}
+.consent{display:flex;gap:12px;font-size:13px;color:var(--bone-2);cursor:pointer;align-items:flex-start}
+.consent input{position:absolute;opacity:0}
+.consent .box{margin-top:2px;width:15px;height:15px;border:1px solid var(--line-2);flex:none;display:grid;place-items:center}
+.consent input:checked + .box{background:var(--bone)}
+.consent input:checked + .box::after{content:"";width:7px;height:7px;background:var(--ink)}
+.consent input:focus-visible + .box{outline:1px solid var(--bone);outline-offset:2px}
+.consent a{border-bottom:1px solid var(--line-2)}
+@media (max-width:960px){.co{grid-template-columns:1fr}.co-side{position:static;order:-1}}
+
+.cartp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);padding-block:10px 100px}
+.cartp .li{grid-template-columns:120px minmax(0,1fr)}
+@media (max-width:900px){.cartp{grid-template-columns:1fr}.cartp .li{grid-template-columns:96px minmax(0,1fr)}}
+
+/* order */
+.order{max-width:860px;padding-block:40px 120px;display:flex;flex-direction:column;gap:36px}
+.timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tl{display:flex;flex-direction:column;gap:10px}
+.tl .bar{height:3px;background:var(--line);position:relative;overflow:hidden}
+.tl .bar i{position:absolute;inset:0;background:var(--wine-hi);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.tl.done .bar i{transform:none}
+.tl b{font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.tl.done b{color:var(--bone)}
+.tl small{font-size:12px;color:var(--mute)}
+@media (max-width:640px){.timeline{grid-template-columns:1fr}.tl{flex-direction:row;align-items:center;gap:12px}.tl .bar{width:40px;flex:none}}
+.notif{border:1px solid var(--line);background:var(--ink-2);padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.notif-log{display:flex;flex-direction:column;gap:6px;font-family:var(--f-mono);font-size:12px;color:var(--bone-2)}
+.notif-log div{display:flex;gap:14px}
+.notif-log time{color:var(--mute)}
+
+/* content pages */
+.content{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,6vw,96px);padding-block:20px 120px}
+.content aside{position:sticky;top:calc(var(--hh) + env(safe-area-inset-top,0px) + 30px);align-self:start;display:flex;flex-direction:column;gap:8px}
+.content aside a{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:4px 0}
+.content aside a.on,.content aside a:hover{color:var(--bone)}
+.prose{max-width:72ch;min-width:0}
+.prose h2{font-family:var(--f-disp);font-stretch:125%;font-weight:800;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.025em;text-transform:uppercase;margin:52px 0 16px;line-height:1}
+.prose h2:first-child{margin-top:0}
+.prose h3{font-size:16px;margin:28px 0 8px}
+.prose p,.prose li{color:var(--bone-2);font-size:15.5px;line-height:1.7}
+.prose ul{padding-left:18px}
+.prose .tbl-wrap{margin:18px 0}
+.callout{border-left:2px solid var(--wine-hi);padding:4px 0 4px 18px;margin:22px 0;color:var(--bone)}
+@media (max-width:900px){.content{grid-template-columns:1fr}.content aside{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 16px}}
+
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:17px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--f-mono);font-size:20px;color:var(--mute);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 0 24px;color:var(--bone-2);max-width:66ch;line-height:1.7}
+
+.about-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding-bottom:80px}
+.about-hero .pic{aspect-ratio:4/5;overflow:hidden;max-width:100%}
+.about-hero .pic svg{width:100%;height:100%;display:block}
+.manifest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-block:72px;border-top:1px solid var(--line)}
+.manifest div{display:flex;flex-direction:column;gap:14px;padding-right:20px}
+.manifest b{font-family:var(--f-disp);font-stretch:125%;font-weight:800;font-size:clamp(24px,2.6vw,38px);letter-spacing:-.03em;text-transform:uppercase;line-height:.95}
+.manifest p{margin:0;color:var(--bone-2)}
+@media (max-width:820px){.about-hero,.manifest{grid-template-columns:1fr}}
+
+.lb-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding-bottom:120px}
+.lb-grid .look:nth-child(6n+1){grid-column:span 7}
+.lb-grid .look:nth-child(6n+2){grid-column:span 5;margin-top:120px}
+.lb-grid .look:nth-child(6n+3){grid-column:3 / span 4}
+.lb-grid .look:nth-child(6n+4){grid-column:span 6;margin-top:-60px}
+.lb-grid .look:nth-child(6n+5){grid-column:span 5}
+.lb-grid .look:nth-child(6n+6){grid-column:span 7;margin-top:80px}
+@media (max-width:820px){.lb-grid{grid-template-columns:1fr 1fr}.lb-grid .look{grid-column:auto !important;margin-top:0 !important}}
+
+.contacts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);padding-block:20px 120px}
+.c-list{display:flex;flex-direction:column}
+.c-list div{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.c-list div:first-child{border-top:1px solid var(--line)}
+.c-list span{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.c-list strong{font-weight:500;font-size:16px;word-break:break-word}
+.copy{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line-2);padding:6px 9px;color:var(--bone-2)}
+.copy:hover{color:var(--bone);border-color:var(--bone)}
+@media (max-width:820px){.contacts{grid-template-columns:1fr}.c-list div{grid-template-columns:1fr auto}.c-list div span{grid-column:1/-1}}
+
+/* toasts */
+.toasts{position:fixed;z-index:120;left:calc(env(safe-area-inset-left,0px) + 16px);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column;gap:8px;max-width:min(380px,calc(100vw - 32px))}
+.toast{background:var(--bone);color:var(--ink);padding:14px 18px;font-size:13.5px;display:flex;gap:12px;align-items:flex-start;animation:tin .5s var(--ease) both;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.toast::before{content:"";width:6px;height:6px;margin-top:7px;background:var(--wine);flex:none}
+.toast b{font-weight:600}
+.toast.out{animation:tout .4s var(--ease) both}
+@keyframes tin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes tout{to{opacity:0;transform:translateX(-20px)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+</style>
+
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <button class="icon-btn menu-btn" data-action="menu" aria-label="Открыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h18M3 16h18"/></svg></button>
+    <nav class="nav-l" aria-label="Основное меню">
+      <a href="#catalog" data-nav="catalog">Каталог</a>
+      <a href="#catalog-fw26" data-nav="catalog-fw26">FW26</a>
+      <a href="#lookbook" data-nav="lookbook">Lookbook</a>
+      <a href="#about" data-nav="about">О бренде</a>
+    </nav>
+    <a href="#home" class="logo" aria-label="STFU — на главную"><span class="sym" data-sym></span>STFU</a>
+    <div class="nav-r">
+      <select class="ctry" id="ctry" aria-label="Страна доставки и валюта"></select>
+      <a href="#wishlist" class="icon-btn" aria-label="Избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13z"/></svg><span class="count" id="wish-n"></span></a>
+      <button class="icon-btn" data-action="cart" aria-label="Корзина"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="count" id="cart-n"></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mmenu" id="mmenu" aria-label="Мобильное меню">
+  <button class="icon-btn mmenu-close" data-action="menu-close" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <a class="big" href="#catalog">Каталог</a>
+  <a class="big" href="#catalog-fw26">FW26</a>
+  <a class="big" href="#lookbook">Lookbook</a>
+  <a class="big" href="#about">О бренде</a>
+  <a class="big" href="#wishlist">Избранное</a>
+  <div class="fld" style="margin-top:24px;max-width:280px"><label for="ctry-m">Страна и валюта</label><select class="inp" id="ctry-m"></select></div>
+  <div class="sub">
+    <a href="#size-guide">Size guide</a><a href="#delivery">Доставка и оплата</a><a href="#faq">FAQ</a><a href="#contacts">Контакты</a><a href="#privacy">Конфиденциальность</a>
+  </div>
+</nav>
+
+<main id="app"></main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div class="ftr-about">
+        <a href="#home" class="logo"><span class="sym" data-sym></span>STFU</a>
+        <p>Contemporary streetwear. Тяжёлые ткани, тихие силуэты, ограниченные тиражи. Шьём в России.</p>
+      </div>
+      <div><h4>Магазин</h4><ul><li><a href="#catalog">Каталог</a></li><li><a href="#catalog-fw26">FW26 — Silence is loud</a></li><li><a href="#catalog-ess">Essentials</a></li><li><a href="#wishlist">Избранное</a></li></ul></div>
+      <div><h4>Покупателям</h4><ul><li><a href="#size-guide">Size guide</a></li><li><a href="#delivery">Доставка и оплата</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contacts">Контакты</a></li></ul></div>
+      <div><h4>Бренд</h4><ul><li><a href="#about">About us</a></li><li><a href="#lookbook">Lookbook</a></li><li><a href="#privacy">Privacy policy</a></li></ul></div>
+      <div><h4>Соцсети</h4><ul><li><span>Telegram — @stfu_brand</span></li><li><span>VK — vk.com/stfu_brand</span></li><li><span>Instagram* — @stfu.brand</span></li><li><span>TikTok — @stfu.brand</span></li></ul></div>
+    </div>
+  </div>
+  <div class="ftr-wm" aria-hidden="true">STFU</div>
+  <div class="wrap ftr-legal">
+    <span>© 2026 STFU. ООО «Название» · ИНН 0000000000 · ОГРН 0000000000000</span>
+    <span><a href="#privacy">Политика конфиденциальности</a> · <a href="#delivery">Оферта и возврат</a> · *Instagram принадлежит Meta, признанной экстремистской в РФ</span>
+  </div>
+</footer>
+
+<div class="ov" id="ov" data-action="close-all"></div>
+<aside class="drawer" id="drawer" aria-label="Корзина" aria-hidden="true">
+  <div class="drawer-h"><h3>Корзина <span class="mono" id="dr-n" style="font-size:13px;color:var(--mute);font-weight:400"></span></h3><button class="icon-btn" data-action="close-all" aria-label="Закрыть корзину"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="drawer-b" id="dr-body"></div>
+  <div class="drawer-f" id="dr-foot"></div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><button class="icon-btn modal-x" data-action="close-all" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5 5 19"/></svg></button><div id="modal-c"></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+  <div class="lb-stage" id="lb-stage"></div>
+  <button class="icon-btn lb-x" data-action="lb-close" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <button class="lb-nav lb-prev" data-action="lb-prev" aria-label="Предыдущее фото">←</button>
+  <button class="lb-nav lb-next" data-action="lb-next" aria-label="Следующее фото">→</button>
+  <div class="lb-count" id="lb-count"></div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+const $=(s,el=document)=>el.querySelector(s);
+const $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SIZES=["XS","S","M","L","XL","XXL"];
+
+/* ---------- brand symbol ---------- */
+const SYM=(c="currentColor",w=2.2)=>`<svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="${c}" stroke-width="${w}"/><rect x="0" y="10.6" width="24" height="2.8" fill="${c}"/></svg>`;
+$$("[data-sym]").forEach(el=>el.outerHTML=SYM());
+
+/* ---------- markets ---------- */
+const C={
+  RU:{name:"Россия",cur:"RUB",sym:"₽",rate:1,step:1,free:15000,tz:[]},
+  BY:{name:"Беларусь",cur:"BYN",sym:"BYN",rate:.034,step:1,free:30000,tz:["Europe/Minsk"]},
+  KZ:{name:"Казахстан",cur:"KZT",sym:"₸",rate:6.2,step:10,free:30000,tz:["Asia/Almaty","Asia/Astana","Asia/Aqtobe","Asia/Aqtau","Asia/Atyrau","Asia/Oral","Asia/Qyzylorda","Asia/Qostanay"]},
+  AM:{name:"Армения",cur:"AMD",sym:"֏",rate:4.8,step:10,free:30000,tz:["Asia/Yerevan"]},
+  UZ:{name:"Узбекистан",cur:"UZS",sym:"сўм",rate:152,step:1000,free:30000,tz:["Asia/Tashkent","Asia/Samarkand"]},
+  KG:{name:"Кыргызстан",cur:"KGS",sym:"сом",rate:1.08,step:1,free:30000,tz:["Asia/Bishkek"]}
+};
+const SHIP={
+  RU:[{id:"cdek",n:"СДЭК — пункт выдачи",e:"2–5 дней",p:390,free:true},{id:"cdek-c",n:"СДЭК — курьер до двери",e:"2–4 дня",p:690},{id:"post",n:"Почта России",e:"5–12 дней",p:350},{id:"msk",n:"Курьер по Москве в день заказа",e:"сегодня до 23:00, при заказе до 15:00",p:900}],
+  INT:[{id:"cdek",n:"СДЭК — пункт выдачи",e:"4–9 дней",p:1190,free:true},{id:"cdek-c",n:"СДЭК — курьер до двери",e:"4–8 дней",p:1590},{id:"ems",n:"EMS Почта России",e:"7–14 дней",p:1990}]
+};
+const PAY={
+  RU:[{id:"card",n:"Банковская карта",d:"МИР, Visa, Mastercard · ЮKassa"},{id:"sbp",n:"СБП",d:"Оплата по QR в приложении банка"},{id:"split",n:"Долями",d:"4 платежа без переплат"},{id:"cod",n:"При получении",d:"Картой или наличными в пункте СДЭК"}],
+  INT:[{id:"card",n:"Банковская карта",d:"Карты банков вашей страны · CloudPayments"},{id:"cod",n:"При получении",d:"Доступно в пунктах СДЭК"}]
+};
+const PROMOS={STFU10:{pct:10,t:"−10% на заказ"},SILENCE:{pct:15,min:20000,t:"−15% на заказ от 20 000 ₽"},FREESHIP:{ship:true,t:"Бесплатная доставка"}};
+
+/* ---------- catalog data ---------- */
+const BG={paper:["#e7e2dd","#b9b1ab"],ink:["#2b2627","#0d0b0c"],wine:["#7d1b2c","#330911"],concrete:["#a39d98","#5c5753"],bone:["#f3efea","#cbc3bb"],ash:["#57514f","#211e1f"]};
+const CAT={hoodies:"Худи",tees:"Футболки",longsleeves:"Лонгсливы",pants:"Брюки",outerwear:"Верхняя одежда",accessories:"Аксессуары"};
+const COL={fw26:"FW26 — Silence is loud",ess:"Essentials"};
+const st=(a)=>Object.fromEntries(SIZES.map((s,i)=>[s,a[i]]));
+const P=[
+ {id:"mute-hoodie-black",name:"Mute Hoodie",type:"hoodie",cat:"hoodies",col:"fw26",color:"Black",hex:"#171415",bg:"paper",alt:"wine",price:12900,isNew:1,pop:99,date:20261121,stock:st([3,6,9,4,2,0])},
+ {id:"mute-hoodie-bordeaux",name:"Mute Hoodie",type:"hoodie",cat:"hoodies",col:"fw26",color:"Bordeaux",hex:"#5e1422",bg:"ink",alt:"paper",price:12900,isNew:1,pop:97,date:20261121,stock:st([0,2,5,5,3,1])},
+ {id:"hush-bomber",name:"Hush Bomber",type:"bomber",cat:"outerwear",col:"fw26",color:"Black / Bordeaux lining",hex:"#141213",bg:"concrete",alt:"wine",price:24900,isNew:1,pop:93,date:20261121,stock:st([1,2,3,2,1,0])},
+ {id:"void-cargo-black",name:"Void Cargo",type:"pants",cat:"pants",col:"fw26",color:"Black",hex:"#1a1718",bg:"paper",alt:"ash",price:11900,isNew:1,pop:91,date:20261121,stock:st([2,5,7,6,3,2])},
+ {id:"no-comment-ls",name:"No Comment Longsleeve",type:"ls",cat:"longsleeves",col:"fw26",color:"Ash",hex:"#7c7673",bg:"ink",alt:"bone",price:7900,isNew:1,pop:84,date:20261121,stock:st([4,6,8,8,5,3])},
+ {id:"quiet-zip-ash",name:"Quiet Zip Hoodie",type:"zip",cat:"hoodies",col:"fw26",color:"Charcoal",hex:"#3a3536",bg:"bone",alt:"wine",price:14900,isNew:1,pop:88,date:20261121,stock:st([0,1,2,1,0,0])},
+ {id:"mute-beanie",name:"Mute Beanie",type:"beanie",cat:"accessories",col:"fw26",color:"Bordeaux",hex:"#6a1626",bg:"paper",alt:"ink",price:3900,isNew:1,pop:86,date:20261121,stock:{OS:14}},
+ {id:"silent-tee-black",name:"Silent Tee",type:"tee",cat:"tees",col:"ess",color:"Black",hex:"#161314",bg:"concrete",alt:"wine",price:5900,isNew:0,pop:95,date:20260601,stock:st([6,12,15,14,9,5])},
+ {id:"silent-tee-bone",name:"Silent Tee",type:"tee",cat:"tees",col:"ess",color:"Bone",hex:"#e6e0d8",bg:"ink",alt:"wine",price:5900,isNew:0,pop:89,date:20260601,stock:st([5,8,0,7,4,2])},
+ {id:"void-cargo-concrete",name:"Void Cargo",type:"pants",cat:"pants",col:"ess",color:"Concrete",hex:"#6f6a66",bg:"bone",alt:"ink",price:11900,isNew:0,pop:80,date:20260415,stock:st([1,3,4,4,2,1])},
+ {id:"signal-ls-white",name:"Signal Longsleeve",type:"ls",cat:"longsleeves",col:"ess",color:"White",hex:"#efebe6",bg:"wine",alt:"ink",price:7900,isNew:0,pop:76,date:20260320,stock:st([0,0,0,0,0,0])},
+ {id:"null-tote",name:"Null Tote",type:"tote",cat:"accessories",col:"ess",color:"Bone",hex:"#e4ddd3",bg:"ink",alt:"wine",price:4500,isNew:0,pop:72,date:20260301,stock:{OS:22}}
+];
+P.forEach(p=>{p.dark=lum(p.hex)<.3;p.print=p.dark?"#e9e3dc":(p.type==="tote"||p.hex==="#e6e0d8"?"#6e1423":"#141213");if(p.color==="Bordeaux")p.print="#e9e3dc";});
+const byId=id=>P.find(p=>p.id===id);
+const sizesOf=p=>Object.keys(p.stock);
+const total=p=>Object.values(p.stock).reduce((a,b)=>a+b,0);
+function lum(h){const n=parseInt(h.slice(1),16);const r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255;return .2126*r+.7152*g+.0722*b}
+
+const COPY={
+ hoodie:{d:"Тяжёлое худи свободного кроя с двойным капюшоном без завязок по краю. Плечо спущено, манжеты и низ на плотной резинке. Вышитый символ STFU на груди, крупный принт на спине.",m:"100% хлопок, футер трёхнитка с начёсом, 480 г/м²",fit:"Oversize. Если сомневаетесь, берите свой обычный размер.",care:["Стирка 30°","Наизнанку","Без отбеливателя","Не сушить в машине","Глажка до 110°"]},
+ zip:{d:"Худи на двусторонней металлической молнии. Укороченная длина и широкий корпус. Карманы в боковых швах, символ STFU на груди.",m:"100% хлопок, футер трёхнитка с начёсом, 460 г/м²",fit:"Boxy, укороченная длина.",care:["Стирка 30°","Застегнуть молнию","Без отбеливателя","Не сушить в машине"]},
+ tee:{d:"Базовая футболка из плотного хлопка. Воротник 2,5 см держит форму после стирок. Ткань прошла предварительную усадку.",m:"100% хлопок, кулирная гладь, 240 г/м²",fit:"Relaxed. Спущенное плечо.",care:["Стирка 30°","Наизнанку","Без отбеливателя","Глажка до 150°"]},
+ ls:{d:"Лонгслив с удлинёнными рукавами и манжетами в рубчик. Принт на спине нанесён шелкографией.",m:"100% хлопок, кулирная гладь, 220 г/м²",fit:"Relaxed, рукав длиннее стандартного на 4 см.",care:["Стирка 30°","Наизнанку","Без отбеливателя","Глажка до 150°"]},
+ pants:{d:"Карго из плотного твила с объёмными накладными карманами и регулируемым низом на кулиске. Пояс на резинке со шнуром.",m:"98% хлопок, 2% эластан, твил 320 г/м²",fit:"Wide leg, средняя посадка.",care:["Стирка 40°","Наизнанку","Без отбеливателя","Глажка до 150°"]},
+ bomber:{d:"Утеплённый бомбер с подкладкой цвета бордо. Двусторонняя молния, карман на рукаве, трикотажные манжеты и воротник. Подходит до −5 °C.",m:"Верх: 100% нейлон. Подкладка: 100% полиэстер. Утеплитель: 120 г/м²",fit:"Regular, с запасом под худи.",care:["Деликатная стирка 30°","Без отбеливателя","Не гладить","Сушить расправленным"]},
+ beanie:{d:"Шапка двойной вязки с широким отворотом и тканым патчем с символом STFU.",m:"50% мериносовая шерсть, 50% акрил",fit:"One size, обхват 54–60 см.",care:["Ручная стирка 30°","Сушить горизонтально","Не отжимать"]},
+ tote:{d:"Шоппер из плотного канваса. Вмещает ноутбук 16 дюймов, внутри карман на молнии.",m:"100% хлопок, канвас 400 г/м²",fit:"40 × 38 × 12 см, ручки 65 см.",care:["Ручная стирка 30°","Не отбеливать","Глажка до 150°"]}
+};
+
+/* ---------- garment drawing ---------- */
+let uid=0;
+function mirror(d){let i=0;return d.replace(/-?\d*\.?\d+/g,m=>(i++%2===0)?String(400-parseFloat(m)):m)}
+const D={
+ hood:"M146 112 C134 50 170 28 200 28 C230 28 266 50 254 112 Z",
+ hoodie:"M146 100 L104 116 C78 126 62 140 56 168 L34 368 C32 380 40 388 52 388 L76 390 C88 390 94 382 95 372 L108 226 L106 446 C106 456 112 462 122 462 L278 462 C288 462 294 456 294 446 L292 226 L305 372 C306 382 312 390 324 390 L348 388 C360 388 368 380 366 368 L344 168 C338 140 322 126 296 116 L254 100 C238 124 162 124 146 100 Z",
+ hoodOpen:"M164 108 C168 64 232 64 236 108 C224 126 176 126 164 108 Z",
+ hoodBack:"M148 104 C140 58 170 38 200 38 C230 38 260 58 252 104 C250 142 228 162 200 164 C172 162 150 142 148 104 Z",
+ hemH:"M106 436 L294 436 L294 446 C294 456 288 462 278 462 L122 462 C112 462 106 456 106 446 Z",
+ cuffH:"M37 344 L97 350 L95 372 C94 382 88 390 76 390 L52 388 C40 388 32 380 34 368 Z",
+ tee:"M148 92 L102 108 L44 160 L78 220 L108 200 L108 448 C108 456 114 462 122 462 L278 462 C286 462 292 456 292 448 L292 200 L322 220 L356 160 L298 108 L252 92 C240 118 160 118 148 92 Z",
+ ls:"M148 92 L104 108 C80 118 66 134 60 160 L38 372 C37 382 44 388 54 388 L76 389 C86 389 92 383 93 374 L108 222 L108 448 C108 456 114 462 122 462 L278 462 C286 462 292 456 292 448 L292 222 L307 374 C308 383 314 389 324 389 L346 388 C356 388 363 382 362 372 L340 160 C334 134 320 118 296 108 L252 92 C240 118 160 118 148 92 Z",
+ cuffL:"M40 350 L94 356 L93 374 C92 383 86 389 76 389 L54 388 C44 388 37 382 38 372 Z",
+ pants:"M118 52 L282 52 L300 462 C300 468 296 472 290 472 L222 472 C216 472 212 468 212 462 L200 176 L188 462 C188 468 184 472 178 472 L110 472 C104 472 100 468 100 462 Z",
+ bomber:"M150 88 L100 104 C70 116 54 136 48 166 L28 376 C27 388 35 394 46 394 L74 395 C86 395 92 388 93 378 L106 230 L104 440 C104 452 110 458 120 458 L280 458 C290 458 296 452 296 440 L294 230 L307 378 C308 388 314 395 326 395 L354 394 C365 394 373 388 372 376 L352 166 C346 136 330 116 300 104 L250 88 C236 104 164 104 150 88 Z",
+ hemB:"M104 430 L296 430 L296 440 C296 452 290 458 280 458 L120 458 C110 458 104 452 104 440 Z",
+ cuffB:"M31 350 L95 356 L93 378 C92 388 86 395 74 395 L46 394 C35 394 27 388 28 376 Z",
+ beanie:"M110 304 C104 196 148 138 200 138 C252 138 296 196 290 304 Z",
+ beanieCuff:"M96 290 L304 290 L306 372 C306 380 300 384 292 384 L108 384 C100 384 94 380 94 372 Z",
+ tote:"M104 190 L296 190 L306 460 L94 460 Z"
+};
+const DETAIL_VB={hoodie:"165 115 140 175",zip:"165 115 140 175",tee:"165 105 140 175",ls:"165 105 140 175",bomber:"165 100 140 175",pants:"92 210 128 160",beanie:"136 270 128 160",tote:"112 220 176 220"};
+const symAt=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="12" cy="12" r="8.4" fill="none" stroke="${c}" stroke-width="2.2"/><rect x="0" y="10.6" width="24" height="2.8" fill="${c}"/></g>`;
+const wm=(y,w,c,size)=>`<text x="200" y="${y}" text-anchor="middle" textLength="${w}" lengthAdjust="spacingAndGlyphs" font-size="${size}" fill="${c}" style="font-family:Archivo,'Arial Black',sans-serif;font-weight:900;font-stretch:125%">STFU</text>`;
+const mtext=(y,t,c,size=8.5,ls=3)=>`<text x="200" y="${y}" text-anchor="middle" font-size="${size}" letter-spacing="${ls}" fill="${c}" style="font-family:'IBM Plex Mono',monospace;font-weight:500">${t}</text>`;
+
+function garmentG(p,view,id){
+ const c=p.hex,dark=p.dark,pc=p.print,back=view==="back";
+ const seam=dark?"rgba(255,255,255,.10)":"rgba(0,0,0,.22)";
+ const deep=dark?"rgba(0,0,0,.6)":"rgba(0,0,0,.32)";
+ const rib="rgba(0,0,0,.18)";
+ const fill=(d,f=c)=>`<path d="${d}" fill="${f}"/>`;
+ const sh=d=>`<path d="${d}" fill="url(#sh${id})"/>`;
+ const ln=(d,w=1.3,col=seam)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+ let o="";
+ const t=p.type;
+ if(t==="hoodie"||t==="zip"){
+  if(!back)o+=fill(D.hood)+fill(D.hood,"rgba(0,0,0,.28)");
+  o+=fill(D.hoodie)+sh(D.hoodie);
+  o+=fill(D.hemH,rib)+fill(D.cuffH,rib)+fill(mirror(D.cuffH),rib);
+  o+=ln("M104 116 C108 160 108 190 108 226")+ln(mirror("M104 116 C108 160 108 190 108 226"));
+  if(!back){
+   o+=fill(D.hoodOpen,deep)+ln("M164 108 C176 126 224 126 236 108",2.4,dark?"rgba(255,255,255,.08)":"rgba(0,0,0,.15)");
+   if(t==="hoodie"){
+    o+=`<path d="M136 318 L264 318 L284 404 L116 404 Z" fill="rgba(0,0,0,.07)" stroke="${seam}" stroke-width="1.3"/>`;
+    o+=ln("M182 120 C180 150 185 172 181 198",3,pc)+ln("M218 120 C220 150 215 170 219 194",3,pc);
+    o+=symAt(228,156,1.5,pc);
+   }else{
+    o+=ln("M200 116 L200 462",2.6,dark?"rgba(255,255,255,.28)":"rgba(0,0,0,.4)")+ln("M200 120 L200 462",.8,dark?"rgba(0,0,0,.6)":"rgba(255,255,255,.4)");
+    o+=`<rect x="196" y="128" width="8" height="14" rx="2" fill="${dark?"#bdb6b0":"#3a3536"}"/>`;
+    o+=ln("M128 330 Q140 370 140 404")+ln(mirror("M128 330 Q140 370 140 404"));
+    o+=symAt(232,162,1.3,pc);
+   }
+  }else{
+   o+=fill(D.hoodBack)+sh(D.hoodBack)+ln("M200 40 L200 162",1.4);
+   o+=wm(292,170,pc,56)+mtext(316,"SILENCE IS LOUD",pc,9,3.4);
+  }
+ }else if(t==="tee"||t==="ls"){
+  const d=t==="tee"?D.tee:D.ls;
+  o+=fill(d)+sh(d);
+  o+=`<path d="M152 92 C168 ${back?96:78} 232 ${back?96:78} 248 92 C236 ${back?100:104} 164 ${back?100:104} 152 92 Z" fill="${back?rib:deep}"/>`;
+  o+=ln(back?"M150 92 C170 102 230 102 250 92":"M148 92 C160 118 240 118 252 92",6,rib);
+  o+=ln("M108 448 L292 448",1)+ln("M108 453 L292 453",1);
+  if(t==="tee"){o+=ln("M102 108 L108 200")+ln(mirror("M102 108 L108 200"))+ln("M52 154 L85 213",1)+ln(mirror("M52 154 L85 213"),1);}
+  else{o+=ln("M104 108 C108 150 108 190 108 222")+ln(mirror("M104 108 C108 150 108 190 108 222"))+fill(D.cuffL,rib)+fill(mirror(D.cuffL),rib);}
+  if(!back){o+=symAt(232,148,1.25,pc);}
+  else{
+   if(t==="tee"){o+=wm(232,168,pc,54)+mtext(256,"NO COMMENTS SINCE 2021",pc,7.5,2.4);}
+   else{o+=mtext(186,"—— SIGNAL / NOISE ——",pc,8,2.6)+wm(250,176,pc,58)+mtext(276,"SILENCE IS LOUD · FW26",pc,8,2.6);}
+  }
+ }else if(t==="pants"){
+  o+=fill(D.pants)+sh(D.pants);
+  o+=`<path d="M118 52 L282 52 L283 76 L117 76 Z" fill="${rib}"/>`;
+  o+=ln("M101 448 L187 448",1.2)+ln(mirror("M101 448 L187 448"),1.2);
+  if(!back){
+   o+=ln("M200 76 L200 170",1.4)+ln("M212 78 L212 140 Q212 156 200 162",1);
+   o+=ln("M124 80 Q150 96 154 132")+ln(mirror("M124 80 Q150 96 154 132"));
+   o+=`<path d="M104 236 L158 232 L162 314 L108 320 Z" fill="rgba(0,0,0,.08)" stroke="${seam}" stroke-width="1.3"/><path d="M103 230 L159 226 L160 246 L104 250 Z" fill="${c}" stroke="${seam}" stroke-width="1.3"/>`;
+   o+=`<path d="${mirror("M104 236 L158 232 L162 314 L108 320 Z")}" fill="rgba(0,0,0,.08)" stroke="${seam}" stroke-width="1.3"/><path d="${mirror("M103 230 L159 226 L160 246 L104 250 Z")}" fill="${c}" stroke="${seam}" stroke-width="1.3"/>`;
+   o+=ln("M196 64 L190 100",2,pc)+ln("M204 64 L210 98",2,pc);
+   o+=symAt(122,262,1.1,pc);
+  }else{
+   o+=ln("M120 96 Q200 112 280 96",1.2);
+   o+=`<path d="M128 116 L178 112 L176 164 L132 168 Z" fill="rgba(0,0,0,.07)" stroke="${seam}" stroke-width="1.3"/><path d="${mirror("M128 116 L178 112 L176 164 L132 168 Z")}" fill="rgba(0,0,0,.07)" stroke="${seam}" stroke-width="1.3"/>`;
+   o+=ln("M200 76 L200 176",1.2)+symAt(240,130,1,pc);
+  }
+ }else if(t==="bomber"){
+  o+=fill(D.bomber)+sh(D.bomber);
+  o+=fill(D.hemB,rib)+fill(D.cuffB,rib)+fill(mirror(D.cuffB),rib);
+  o+=ln("M100 104 C104 150 106 190 106 230")+ln(mirror("M100 104 C104 150 106 190 106 230"));
+  o+=`<path d="M150 88 C164 104 236 104 250 88 L246 76 C232 90 168 90 154 76 Z" fill="${c}"/><path d="M150 88 C164 104 236 104 250 88 L246 76 C232 90 168 90 154 76 Z" fill="${rib}"/>`;
+  if(!back){
+   o+=`<path d="M158 82 C172 92 228 92 242 82 C230 74 170 74 158 82 Z" fill="#7a1828"/>`;
+   o+=ln("M200 98 L200 458",2.4,"rgba(255,255,255,.22)")+`<rect x="196" y="104" width="8" height="15" rx="2" fill="#bdb6b0"/>`;
+   o+=ln("M130 330 L148 398",2,"rgba(0,0,0,.5)")+ln(mirror("M130 330 L148 398"),2,"rgba(0,0,0,.5)");
+   o+=`<path d="M60 196 L92 200 L90 238 L57 234 Z" fill="rgba(0,0,0,.12)" stroke="${seam}" stroke-width="1.2"/>`+ln("M64 204 L88 207",1.4,"rgba(255,255,255,.3)");
+   o+=`<rect x="222" y="140" width="40" height="26" fill="#7a1828"/>`+symAt(233.5,144,.75,"#e9e3dc");
+  }else{
+   o+=symAt(148,150,4.3,"#7a1828")+wm(330,140,pc,44)+mtext(352,"HUSH — FW26",pc,8,3);
+  }
+ }else if(t==="beanie"){
+  o+=fill(D.beanie)+sh(D.beanie);
+  for(let x=118;x<=282;x+=11)o+=ln(`M${x} 296 Q${200+(x-200)*.55} 210 ${200+(x-200)*.15} 146`,.8,"rgba(0,0,0,.14)");
+  o+=fill(D.beanieCuff)+fill(D.beanieCuff,"url(#sh"+id+")");
+  for(let x=102;x<=298;x+=7)o+=ln(`M${x} 294 L${x} 382`,.7,"rgba(0,0,0,.16)");
+  o+=ln("M96 291 L304 291",1.6,"rgba(0,0,0,.25)");
+  if(!back)o+=`<rect x="172" y="318" width="56" height="34" fill="#141213"/>`+symAt(188,323,1,"#e9e3dc");
+ }else if(t==="tote"){
+  o+=ln("M146 194 C146 84 254 84 254 194",11,c)+ln("M146 194 C146 84 254 84 254 194",11,"rgba(0,0,0,.18)");
+  o+=fill(D.tote)+sh(D.tote)+ln("M104 204 L296 204",1);
+  if(!back){o+=symAt(152,240,4,pc)+wm(392,150,pc,46)+mtext(414,"NULL — CARRY LESS",pc,8,3);}
+  else{o+=mtext(440,"STFU · 400 G/M² CANVAS",pc,7.5,2.6);}
+ }
+ return o;
+}
+function defs(id,bg){
+ const b=BG[bg]||BG.paper;
+ return `<defs><linearGradient id="sh${id}" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient><radialGradient id="bg${id}" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="${b[0]}"/><stop offset="1" stop-color="${b[1]}"/></radialGradient><radialGradient id="sd${id}"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>`;
+}
+function gSVG(p,view="front",o={}){
+ const id=++uid;
+ const bg=view==="alt"?p.alt:(o.bg||p.bg);
+ const vb=view==="detail"?DETAIL_VB[p.type]:"0 0 400 500";
+ const back=o.bare?"":`<rect x="-200" y="-200" width="800" height="900" fill="url(#bg${id})"/><ellipse cx="200" cy="478" rx="160" ry="11" fill="url(#sd${id})"/>`;
+ return `<svg class="${o.cls||""}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(p.name+" "+p.color)}${view==="back"?" — вид сзади":""}">${defs(id,bg)}${back}${garmentG(p,view==="alt"?"front":view,id)}</svg>`;
+}
+const LOOKS=[
+ {n:"Look 01",top:"mute-hoodie-black",bot:"void-cargo-black",bg:"wine",cap:"Mute Hoodie · Void Cargo"},
+ {n:"Look 02",top:"hush-bomber",bot:"void-cargo-concrete",bg:"paper",cap:"Hush Bomber · Void Cargo"},
+ {n:"Look 03",top:"silent-tee-bone",bot:"void-cargo-black",bg:"ash",cap:"Silent Tee · Void Cargo"},
+ {n:"Look 04",top:"mute-hoodie-bordeaux",bot:"void-cargo-concrete",bg:"bone",cap:"Mute Hoodie Bordeaux"},
+ {n:"Look 05",top:"no-comment-ls",bot:"void-cargo-black",bg:"concrete",cap:"No Comment Longsleeve"},
+ {n:"Look 06",top:"quiet-zip-ash",bot:"void-cargo-black",bg:"wine",cap:"Quiet Zip · Void Cargo"},
+];
+function lookSVG(L,view="front"){
+ const id=++uid,t=byId(L.top),b=byId(L.bot);
+ return `<svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(L.n+": "+L.cap)}">${defs(id,L.bg)}<rect x="-100" y="-100" width="600" height="760" fill="url(#bg${id})"/><ellipse cx="200" cy="546" rx="110" ry="8" fill="url(#sd${id})"/><g transform="translate(76 250) scale(.62)">${garmentG(b,view,id)}</g><g transform="translate(60 22) scale(.7)">${garmentG(t,view,id)}</g><text x="22" y="40" font-size="10" letter-spacing="3" fill="${L.bg==="paper"||L.bg==="bone"?"#141213":"#e9e3dc"}" style="font-family:'IBM Plex Mono',monospace">${L.n.toUpperCase()}</text></svg>`;
+}
+
+/* ---------- state ---------- */
+const KEY="stfu-store-v1";
+let S={cart:[],wish:[],country:null,promo:null,order:null};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+S.cart=S.cart.filter(i=>byId(i.id));
+let detected=false;
+if(!S.country||!C[S.country]){
+ S.country="RU";
+ try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;for(const k in C)if(C[k].tz.includes(tz)){S.country=k;detected=true;}}catch(e){}
+ save();
+}
+const cc=()=>C[S.country];
+const nf=new Intl.NumberFormat("ru-RU");
+function money(rub,forceRub){
+ const c=cc();
+ if(forceRub||S.country==="RU")return nf.format(Math.round(rub))+" ₽";
+ const v=Math.round(rub*c.rate/c.step)*c.step;
+ return "≈ "+nf.format(v)+" "+c.sym;
+}
+const rub=v=>nf.format(Math.round(v))+" ₽";
+
+/* ---------- cart math ---------- */
+function totals(shipId){
+ const sub=S.cart.reduce((a,i)=>a+byId(i.id).price*i.qty,0);
+ const pr=S.promo&&PROMOS[S.promo];
+ let disc=0,freeShip=false;
+ if(pr){if(pr.pct&&(!pr.min||sub>=pr.min))disc=Math.round(sub*pr.pct/100);if(pr.ship)freeShip=true;}
+ const list=S.country==="RU"?SHIP.RU:SHIP.INT;
+ const m=list.find(x=>x.id===shipId)||list[0];
+ let ship=sub?m.p:0;
+ if(sub&&(freeShip||(m.free&&sub-disc>=cc().free)))ship=0;
+ return {sub,disc,ship,total:sub-disc+ship,count:S.cart.reduce((a,i)=>a+i.qty,0),method:m};
+}
+
+/* ---------- ui bits ---------- */
+const HEART=`<svg viewBox="0 0 24 24"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13z"/></svg>`;
+function toast(html,ms=3600){
+ const el=document.createElement("div");el.className="toast";el.innerHTML=`<div>${html}</div>`;
+ $("#toasts").appendChild(el);
+ setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),400)},ms);
+}
+function card(p){
+ const t=total(p),out=t===0,low=!out&&t<=5,wish=S.wish.includes(p.id);
+ const darkBg=["ink","wine","ash"].includes(p.bg);
+ const sz=sizesOf(p);
+ return `<article class="card${out?" soldout":""}">
+  <div style="position:relative">
+  <a class="ph${darkBg?" on-dark":""}" href="#p-${p.id}" aria-label="${esc(p.name+" "+p.color)}">
+   ${gSVG(p,"front")}${gSVG(p,"back",{cls:"alt"})}
+   <span class="badges">${p.isNew?'<span class="badge light">New</span>':""}${out?'<span class="badge">Sold out</span>':low?'<span class="badge wine">Осталось мало</span>':""}</span>
+  </a>
+  <button class="heart${wish?" on":""}" data-action="wish" data-id="${p.id}" aria-label="${wish?"Убрать из избранного":"В избранное"}" aria-pressed="${wish}" style="color:${darkBg?"var(--bone)":"var(--ink)"}">${HEART}</button>
+  </div>
+  <div class="card-meta">
+   <div><a href="#p-${p.id}" class="card-name">${esc(p.name)}</a><div class="card-sub">${esc(p.color)}</div></div>
+   <div class="card-price">${money(p.price)}</div>
+  </div>
+  ${sz[0]==="OS"?`<div class="card-sizes"><span>ONE SIZE</span></div>`:`<div class="card-sizes">${sz.map(s=>`<span class="${p.stock[s]?"":"x"}">${s}</span>`).join("")}</div>`}
+ </article>`;
+}
+function countsUI(){
+ const n=S.cart.reduce((a,i)=>a+i.qty,0);
+ $("#cart-n").textContent=n||"";$("#cart-n").dataset.n=n;
+ $("#wish-n").textContent=S.wish.length||"";$("#wish-n").dataset.n=S.wish.length;
+}
+function ctryUI(){
+ const opts=Object.entries(C).map(([k,v])=>`<option value="${k}"${k===S.country?" selected":""}>${k} · ${v.cur}</option>`).join("");
+ $("#ctry").innerHTML=opts;
+ $("#ctry-m").innerHTML=Object.entries(C).map(([k,v])=>`<option value="${k}"${k===S.country?" selected":""}>${v.name} — ${v.cur}</option>`).join("");
+}
+
+/* ---------- shared blocks ---------- */
+const marquee=()=>{const items=["FW26 — Silence is loud","Доставка RU · BY · KZ · AM · UZ · KG","Бесплатно по России от 15 000 ₽","Тираж каждой модели — 300 штук","Примерка в пунктах СДЭК"];const s=items.map(t=>`<span>${t}</span>`).join("");return `<div class="marquee" aria-hidden="true"><div class="marquee-track">${s}${s}</div></div>`};
+const newsletter=()=>`<section class="news"><div class="wrap">
+  <div><p class="eyebrow" style="color:#6d6563;margin-bottom:18px">Newsletter</p><h2 class="h-sec">Тихо.<br><em>До следующего дропа.</em></h2></div>
+  <div><p>Одно письмо перед каждым релизом: дата, вещи, ранний доступ на 24 часа для подписчиков. Без рассылок по пятницам.</p>
+  <form id="news-f" novalidate><label for="news-e" class="eyebrow" style="position:absolute;left:-9999px">Email</label><input id="news-e" type="email" placeholder="you@email.com" autocomplete="email"><button type="submit">Подписаться →</button></form>
+  <small id="news-m">Нажимая «Подписаться», вы соглашаетесь с <a href="#privacy" style="border-bottom:1px solid">политикой конфиденциальности</a>.</small></div>
+ </div></section>`;
+
+/* ---------- pages ---------- */
+function pHome(){
+ const heroP={...byId("mute-hoodie-bordeaux"),print:"#ece6e0"};
+ const fw=P.filter(p=>p.col==="fw26");
+ const pop=[...P].filter(p=>total(p)>0).sort((a,b)=>b.pop-a.pop).slice(0,8);
+ return `<section class="hero">
+  <div class="hero-side">Drop 01 · 21.11.2026 · Moscow</div>
+  <div class="wrap hero-ui">
+   <div class="hero-copy">
+    <p class="eyebrow">New collection · FW26</p>
+    <h1 class="hero-title">Silence<b>is loud</b></h1>
+    <p>Тяжёлый хлопок, глубокий чёрный и бордо. Семь вещей, которые говорят за вас. Тираж каждой модели — 300 штук.</p>
+    <div class="hero-cta"><a class="btn" href="#catalog">В каталог →</a><a class="btn ghost" href="#lookbook">Lookbook</a></div>
+    <div class="hero-meta"><div><span>Плотность</span><strong>480 г/м²</strong></div><div><span>Моделей</span><strong>${fw.length}</strong></div><div><span>Доставка</span><strong>6 стран</strong></div></div>
+   </div>
+  </div>
+  <div class="hero-art">${gSVG(heroP,"back",{bare:true})}</div>
+  <div class="hero-wm" aria-hidden="true"><span>S</span><span>T</span><span>F</span><span>U</span></div>
+ </section>
+ ${marquee()}
+ <section class="sec wrap">
+  <div class="sec-head"><div><p class="eyebrow">New collection</p><h2 class="h-sec">FW26<br><em>Silence is loud</em></h2></div><a class="link" href="#catalog-fw26">Вся коллекция · ${fw.length} →</a></div>
+  <div class="newcol-grid">
+   <a class="newcol-big" href="#lookbook" style="aspect-ratio:5/7">${lookSVG(LOOKS[0])}<div class="newcol-cap"><h3>Mute Hoodie<br>Void Cargo</h3><span class="eyebrow" style="color:var(--bone)">Look 01 →</span></div></a>
+   <div class="newcol-side">
+    <div class="two">${card(byId("hush-bomber"))}${card(byId("quiet-zip-ash"))}</div>
+    <div class="newcol-note"><p class="eyebrow">О коллекции</p><p>FW26 собрана вокруг одной мысли: громче всех звучит тот, кто молчит. Глухие силуэты, вышивка тон в тон, единственный цвет-сигнал — бордо. Худи из футера 480 г/м² и бомбер с утеплителем до −5 °C.</p><a class="link" href="#about" style="align-self:flex-start">Философия бренда →</a></div>
+   </div>
+  </div>
+ </section>
+ <section class="sec wrap" style="padding-top:0">
+  <div class="sec-head"><div><p class="eyebrow">Most wanted</p><h2 class="h-sec">Популярное</h2></div><a class="link" href="#catalog">Весь каталог →</a></div>
+  <div class="grid-p">${pop.map(card).join("")}</div>
+ </section>
+ <section class="sec" style="padding-top:0">
+  <div class="wrap sec-head"><div><p class="eyebrow">Lookbook FW26</p><h2 class="h-sec">Образы</h2></div><a class="link" href="#lookbook">Открыть lookbook →</a></div>
+  <div class="wrap"><div class="strip" id="strip">${LOOKS.map(L=>`<a class="look" href="#lookbook"><div class="pic">${lookSVG(L)}</div><div class="look-cap"><span>${L.n}</span><span>${L.cap}</span></div></a>`).join("")}</div></div>
+ </section>
+ <section class="sec wrap" style="padding-top:0">
+  <div class="brand" style="padding-top:clamp(56px,8vw,110px)">
+   <div class="brand-sym">${SYM("currentColor",1.2).replace('class="sym"','class="sym" style="width:100%;height:100%"')}</div>
+   <div><p class="eyebrow" style="margin-bottom:24px">About STFU</p>
+    <blockquote>Мы делаем одежду для тех, кому <b>не нужно ничего доказывать.</b> Без крупных логотипов на груди, без шума и без лишних слов.</blockquote>
+    <div class="facts"><div><strong>480 г/м²</strong><span>футер для худи, шьём в Москве и Иваново</span></div><div><strong>300 шт.</strong><span>тираж каждой модели, без допошива</span></div><div><strong>14 дней</strong><span>на возврат, примерка в пунктах выдачи</span></div></div>
+    <a class="link" href="#about" style="display:inline-block;margin-top:32px">О бренде →</a>
+   </div>
+  </div>
+ </section>
+ ${newsletter()}`;
+}
+
+const CF={col:"all",cats:new Set(),sizes:new Set(),inStock:false,sort:"new"};
+function pCatalog(col){
+ if(col)CF.col=col;else CF.col="all";
+ const tabs=[["all","Все"],["fw26","FW26"],["ess","Essentials"]];
+ const cnt=k=>P.filter(p=>(CF.col==="all"||p.col===CF.col)&&p.cat===k).length;
+ return `<div class="wrap page-head"><div><p class="eyebrow">Каталог${CF.col!=="all"?" / "+COL[CF.col]:""}</p><h1 class="h-page">${CF.col==="fw26"?"FW26":CF.col==="ess"?"Essentials":"Shop all"}</h1></div><p class="lead" style="max-width:40ch">${CF.col==="fw26"?"Коллекция осень-зима 2026. Ограниченный тираж.":CF.col==="ess"?"Базовые вещи, которые есть в наличии всегда.":"Вся одежда и аксессуары STFU. Цены указаны в валюте вашей страны."}</p></div>
+ <div class="wrap cat-bar">
+  <div class="tabs" role="tablist">${tabs.map(([k,v])=>`<button class="tab${CF.col===k?" on":""}" data-action="col" data-col="${k}" role="tab" aria-selected="${CF.col===k}">${v}</button>`).join("")}</div>
+  <div class="bar-r"><button class="tab f-toggle" data-action="filters">Фильтры</button><span class="mono" id="cat-n" style="font-size:11.5px;color:var(--mute)"></span>
+   <label for="sort" style="position:absolute;left:-9999px">Сортировка</label><select class="sel" id="sort"><option value="new">Сначала новые</option><option value="pop">По популярности</option><option value="asc">Цена: по возрастанию</option><option value="desc">Цена: по убыванию</option></select></div>
+ </div>
+ <div class="wrap cat-body">
+  <aside class="filters" id="filters" aria-label="Фильтры">
+   <div class="fgroup"><h4>Тип одежды</h4>${Object.entries(CAT).map(([k,v])=>`<label class="chk"><input type="checkbox" id="cat-${k}" data-f="cat" value="${k}"${CF.cats.has(k)?" checked":""}><span class="box"></span><span class="lbl">${v}</span><span class="n">${cnt(k)}</span></label>`).join("")}</div>
+   <div class="fgroup"><h4>Размер</h4><div class="sizes">${SIZES.map(s=>`<button class="sz${CF.sizes.has(s)?" on":""}" data-action="fsize" data-s="${s}" aria-pressed="${CF.sizes.has(s)}">${s}</button>`).join("")}</div></div>
+   <div class="fgroup"><h4>Наличие</h4><label class="switch"><span>Только в наличии</span><input type="checkbox" id="instock"${CF.inStock?" checked":""}><span class="tr"></span></label></div>
+   <button class="reset" data-action="freset">Сбросить фильтры</button>
+  </aside>
+  <div class="grid-p" id="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(240px,42vw),1fr))"></div>
+ </div>`;
+}
+function renderGrid(){
+ const g=$("#grid");if(!g)return;
+ let list=P.filter(p=>(CF.col==="all"||p.col===CF.col)&&(!CF.cats.size||CF.cats.has(p.cat))&&(!CF.inStock||total(p)>0)&&(!CF.sizes.size||[...CF.sizes].some(s=>p.stock[s]>0)));
+ const so={new:(a,b)=>b.date-a.date||b.pop-a.pop,pop:(a,b)=>b.pop-a.pop,asc:(a,b)=>a.price-b.price,desc:(a,b)=>b.price-a.price}[CF.sort];
+ list.sort(so);
+ $("#cat-n").textContent=list.length+" "+plural(list.length,["товар","товара","товаров"]);
+ g.innerHTML=list.length?list.map(card).join(""):`<div class="empty"><h3>Ничего не нашлось</h3><p>Под эти фильтры нет вещей в наличии. Попробуйте другой размер или снимите фильтр по типу.</p><button class="btn ghost" data-action="freset">Сбросить фильтры</button></div>`;
+ $("#sort").value=CF.sort;
+}
+function plural(n,f){const a=n%10,b=n%100;return f[(a===1&&b!==11)?0:(a>=2&&a<=4&&(b<10||b>=20))?1:2]}
+
+let PD={p:null,size:null,views:[],idx:0};
+function pProduct(id){
+ const p=byId(id);if(!p)return p404();
+ PD={p,size:null,views:["front","back","detail","alt"],idx:0};
+ const t=total(p),cp=COPY[p.type],os=sizesOf(p)[0]==="OS",wish=S.wish.includes(p.id);
+ if(os&&t>0)PD.size="OS";
+ const rec=P.filter(x=>x.id!==p.id&&total(x)>0).sort((a,b)=>(b.cat===p.cat)-(a.cat===p.cat)||(b.col===p.col)-(a.col===p.col)||b.pop-a.pop).slice(0,4);
+ const labels=["Спереди","Сзади","Деталь","Студия"];
+ return `<div class="wrap"><nav class="crumbs" aria-label="Навигация"><a href="#home">STFU</a><span>/</span><a href="#catalog">Каталог</a><span>/</span><a href="#catalog-${p.col}">${p.col.toUpperCase()}</a><span>/</span><span style="color:var(--bone)">${esc(p.name)}</span></nav></div>
+ <div class="wrap pdp">
+  <div><div class="gal" id="gal">${PD.views.map((v,i)=>`<button class="ph" data-action="zoom" data-i="${i}" aria-label="Увеличить фото: ${labels[i]}">${gSVG(p,v)}</button>`).join("")}</div><div class="gal-dots" id="gal-dots">${PD.views.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div></div>
+  <div class="info">
+   <div style="display:flex;flex-direction:column;gap:14px">
+    <p class="eyebrow">${COL[p.col]}${p.isNew?" · New":""}</p>
+    <h1>${esc(p.name)}</h1>
+    <div style="color:var(--bone-2)">${esc(p.color)}</div>
+    <div class="price"><span>${money(p.price)}</span>${S.country!=="RU"?`<small>${rub(p.price)} · оплата в рублях</small>`:`<small>или 4 × ${rub(Math.ceil(p.price/4))} с «Долями»</small>`}</div>
+    <div class="stock ${t===0?"out":t<=5?"low":""}" id="stock"><i></i>${t===0?"Нет в наличии":t<=5?"Осталось "+t+" шт.":"В наличии"}</div>
+   </div>
+   <div class="pick">
+    <div class="pick-head"><span>${os?"Размер: One size":"Размер"}</span>${os?"":`<button data-action="sizechart">Таблица размеров</button>`}</div>
+    ${os?"":`<div class="sizes" id="pdp-sizes">${SIZES.map(s=>`<button class="sz" data-action="psize" data-s="${s}"${p.stock[s]?"":" disabled"} aria-label="Размер ${s}${p.stock[s]?"":", нет в наличии"}">${s}</button>`).join("")}</div>`}
+    <div class="hint" id="hint"></div>
+   </div>
+   <div class="buy"><button class="btn block" id="add" data-action="add"${t===0||!PD.size?" disabled":""}>${t===0?"Sold out":PD.size?"Add to cart":"Выберите размер"}</button><button class="wish-btn${wish?" on":""}" data-action="wish" data-id="${p.id}" aria-label="${wish?"Убрать из избранного":"В избранное"}" aria-pressed="${wish}">${HEART}</button></div>
+   <div class="perks"><div>Доставка ${S.country==="RU"?"по России бесплатно от 15 000 ₽":"в "+cc().name+" от 4 дней"}</div><div>Примерка и возврат 14 дней в пунктах СДЭК</div><div>Сделано в России</div></div>
+   <div class="acc">
+    <details open><summary>Описание</summary><div class="body"><p>${cp.d}</p><p><b style="color:var(--bone);font-weight:500">Посадка:</b> ${cp.fit}</p></div></details>
+    <details><summary>Состав и характеристики</summary><div class="body"><dl class="spec"><dt>Состав</dt><dd>${cp.m}</dd><dt>Цвет</dt><dd>${esc(p.color)}</dd><dt>Артикул</dt><dd class="mono">STFU-${p.col.toUpperCase()}-${String(P.indexOf(p)+101)}</dd><dt>Производство</dt><dd>Россия</dd></dl></div></details>
+    <details><summary>Уход</summary><div class="body"><p>Чтобы вещь дольше сохраняла цвет и плотность:</p><div class="care">${cp.care.map(c=>`<span>${c}</span>`).join("")}</div></div></details>
+    <details><summary>Доставка и возврат</summary><div class="body"><p>Отправляем в течение 1 рабочего дня. СДЭК, Почта России, курьер по Москве. Доставка в Беларусь, Казахстан, Армению, Узбекистан и Кыргызстан — СДЭК и EMS.</p><p><a href="#delivery" class="link">Подробнее о доставке →</a></p></div></details>
+   </div>
+  </div>
+ </div>
+ <section class="wrap sec" style="padding-top:20px"><div class="sec-head"><div><p class="eyebrow">Complete the look</p><h2 class="h-sec" style="font-size:clamp(28px,4vw,56px)">Рекомендуем</h2></div></div><div class="grid-p">${rec.map(card).join("")}</div></section>`;
+}
+function sizeTable(kind){
+ if(kind==="pants")return `<div class="tbl-wrap"><table class="t"><thead><tr><th>Размер</th><th>Талия, см</th><th>Бёдра, см</th><th>Шаговый шов, см</th><th>Рост, см</th></tr></thead><tbody>${[["XS","66–70","90–94","78","160–168"],["S","70–74","94–98","80","168–174"],["M","74–80","98–102","82","174–180"],["L","80–86","102–106","84","180–186"],["XL","86–92","106–112","85","186–192"],["XXL","92–98","112–118","86","190–198"]].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+ return `<div class="tbl-wrap"><table class="t"><thead><tr><th>Размер</th><th>Ширина груди, см</th><th>Длина, см</th><th>Рукав от горловины, см</th><th>Рост, см</th></tr></thead><tbody>${[["XS","58","68","78","160–168"],["S","60","70","80","168–174"],["M","62","72","82","174–180"],["L","64","74","84","180–186"],["XL","66","76","86","186–192"],["XXL","68","78","88","190–198"]].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
+function liHTML(i,idx,compact){
+ const p=byId(i.id),os=i.size==="OS",max=p.stock[i.size]||0;
+ return `<div class="li"><a class="ph" href="#p-${p.id}">${gSVG(p,"front")}</a><div style="min-width:0">
+  <div class="li-top"><div><a href="#p-${p.id}" class="li-name">${esc(p.name)}</a><div class="li-sub">${esc(p.color)}${os?" · One size":""}</div></div><div class="mono" style="font-size:13px;white-space:nowrap">${money(p.price*i.qty)}</div></div>
+  <div class="li-ctrl">
+   ${os?"":`<label for="lisz-${compact?"d":"p"}${idx}" style="position:absolute;left:-9999px">Размер</label><select class="sel" id="lisz-${compact?"d":"p"}${idx}" data-action="lisize" data-idx="${idx}">${SIZES.map(s=>`<option value="${s}"${s===i.size?" selected":""}${p.stock[s]?"":" disabled"}>${s}${p.stock[s]?"":" — нет"}</option>`).join("")}</select>`}
+   <div class="qty"><button data-action="qty" data-idx="${idx}" data-d="-1" aria-label="Уменьшить количество">−</button><span>${i.qty}</span><button data-action="qty" data-idx="${idx}" data-d="1"${i.qty>=max?" disabled":""} aria-label="Увеличить количество">+</button></div>
+   <button class="rm" data-action="rm" data-idx="${idx}">Удалить</button>
+  </div></div></div>`;
+}
+function sumHTML(T,showShip){
+ return `<div class="sum"><div><span>Товары, ${T.count} шт.</span><span>${money(T.sub)}</span></div>${T.disc?`<div class="disc"><span>Промокод ${S.promo}</span><span>− ${money(T.disc)}</span></div>`:""}${showShip?`<div><span>Доставка · ${T.method.n}</span><span>${T.ship?money(T.ship):"Бесплатно"}</span></div>`:""}<div class="tot"><span>Итого</span><span>${money(showShip?T.total:T.sub-T.disc)}</span></div>${S.country!=="RU"?`<div class="alt-cur"><span>К оплате ${rub(showShip?T.total:T.sub-T.disc)} по курсу банка</span></div>`:""}</div>`;
+}
+function promoHTML(){
+ const pr=S.promo&&PROMOS[S.promo];
+ return `<div><div class="promo"><label for="promo-i" style="position:absolute;left:-9999px">Промокод</label><input class="inp" id="promo-i" placeholder="Промокод" value="${S.promo||""}" autocomplete="off" style="text-transform:uppercase"><button class="btn ghost" data-action="promo" style="height:auto;padding:0 18px">${S.promo?"Убрать":"Применить"}</button></div><div class="promo-msg ${pr?"ok":""}" id="promo-m">${pr?pr.t:"Попробуйте STFU10, SILENCE или FREESHIP"}</div></div>`;
+}
+function shipBar(T){
+ if(S.country!=="RU"&&!T.sub)return "";
+ const left=cc().free-(T.sub-T.disc);
+ return `<div class="ship-bar"><span>${left>0?`До бесплатной доставки в ${cc().name==="Россия"?"России":cc().name}: <b>${money(left)}</b>`:"Доставка бесплатная"}</span><div class="bar"><i style="width:${Math.min(100,(T.sub-T.disc)/cc().free*100)}%"></i></div></div>`;
+}
+function emptyCart(){
+ return `<div class="empty" style="padding:60px 0"><div style="width:56px;color:var(--wine-hi)">${SYM("currentColor",1.4).replace('class="sym"','class="sym" style="width:56px;height:56px"')}</div><h3>Корзина пуста</h3><p>Здесь тихо. Начните с новой коллекции FW26.</p><a class="btn" href="#catalog-fw26">Смотреть FW26</a></div>`;
+}
+function drawerUI(){
+ const T=totals();
+ $("#dr-n").textContent=T.count?"· "+T.count:"";
+ $("#dr-body").innerHTML=S.cart.length?shipBar(T).replace('class="ship-bar"','class="ship-bar" style="padding:16px 0"')+S.cart.map((i,k)=>liHTML(i,k,true)).join(""):emptyCart();
+ $("#dr-foot").innerHTML=S.cart.length?`${sumHTML(T,false)}<a class="btn block" href="#checkout">Оформить заказ</a><a class="link" href="#cart" style="align-self:center">Открыть корзину</a>`:"";
+ $("#dr-foot").hidden=!S.cart.length;
+}
+function pCart(){
+ const T=totals();
+ return `<div class="wrap page-head"><div><p class="eyebrow">Корзина</p><h1 class="h-page">Cart</h1></div></div>
+ <div class="wrap cartp" id="cartp">${S.cart.length?`<div>${shipBar(T)}<div style="margin-top:8px">${S.cart.map((i,k)=>liHTML(i,k,false)).join("")}</div></div>
+  <div class="co-side">${promoHTML()}${sumHTML(T,false)}<p style="margin:0;font-size:12.5px;color:var(--mute)">Стоимость доставки рассчитаем на следующем шаге.</p><a class="btn block" href="#checkout">Оформить заказ</a></div>`:`<div style="grid-column:1/-1">${emptyCart()}</div>`}</div>`;
+}
+let CO={ship:"cdek",pay:"card"};
+function pCheckout(){
+ if(!S.cart.length)return `<div class="wrap page-head"><div><p class="eyebrow">Оформление</p><h1 class="h-page">Checkout</h1></div></div><div class="wrap">${emptyCart()}</div><div style="height:100px"></div>`;
+ const list=S.country==="RU"?SHIP.RU:SHIP.INT,pays=S.country==="RU"?PAY.RU:PAY.INT;
+ if(!list.find(x=>x.id===CO.ship))CO.ship=list[0].id;
+ if(!pays.find(x=>x.id===CO.pay))CO.pay="card";
+ return `<div class="wrap page-head" style="padding-bottom:16px"><div><p class="eyebrow">Оформление заказа</p><h1 class="h-page">Checkout</h1></div></div>
+ <form class="wrap co" id="co-f" novalidate>
+  <div>
+   <div class="co-step"><h3><span>01</span>Контакты</h3>
+    <div class="row2"><div class="fld"><label for="f-name">Имя и фамилия</label><input class="inp" id="f-name" autocomplete="name" placeholder="Алексей Смирнов" required><div class="err-t"></div></div>
+    <div class="fld"><label for="f-phone">Телефон</label><input class="inp" id="f-phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required><div class="err-t"></div></div></div>
+    <div class="row2"><div class="fld"><label for="f-email">Email</label><input class="inp" id="f-email" type="email" autocomplete="email" placeholder="you@email.com" required><div class="err-t"></div></div>
+    <div class="fld"><label for="f-tg">Telegram для уведомлений (необязательно)</label><input class="inp" id="f-tg" placeholder="@username"></div></div>
+   </div>
+   <div class="co-step"><h3><span>02</span>Доставка</h3>
+    <div class="row2"><div class="fld"><label for="f-country">Страна</label><select class="inp" id="f-country">${Object.entries(C).map(([k,v])=>`<option value="${k}"${k===S.country?" selected":""}>${v.name}</option>`).join("")}</select></div>
+    <div class="fld"><label for="f-city">Город</label><input class="inp" id="f-city" autocomplete="address-level2" placeholder="${{RU:"Москва",BY:"Минск",KZ:"Алматы",AM:"Ереван",UZ:"Ташкент",KG:"Бишкек"}[S.country]}" required><div class="err-t"></div></div></div>
+    <div class="opts" role="radiogroup" aria-label="Способ доставки">${list.map(m=>{const T=totals(m.id);return `<label class="opt"><input type="radio" name="ship" value="${m.id}"${m.id===CO.ship?" checked":""}><span class="dot"></span><span><b>${m.n}</b><small>${m.e}</small></span><span class="pr">${T.ship?money(T.ship):"Бесплатно"}</span></label>`}).join("")}</div>
+    <div class="fld"><label for="f-addr">${CO.ship==="cdek"?"Адрес пункта выдачи":"Улица, дом, квартира"}</label><input class="inp" id="f-addr" autocomplete="street-address" placeholder="${CO.ship==="cdek"?"Выберите пункт СДЭК на карте или введите адрес":"ул. Покровка, 12, кв. 4"}" required><div class="err-t"></div></div>
+   </div>
+   <div class="co-step"><h3><span>03</span>Оплата</h3>
+    <div class="opts" role="radiogroup" aria-label="Способ оплаты">${pays.map(m=>`<label class="opt"><input type="radio" name="pay" value="${m.id}"${m.id===CO.pay?" checked":""}><span class="dot"></span><span><b>${m.n}</b><small>${m.d}</small></span><span></span></label>`).join("")}</div>
+    <div class="fld"><label for="f-note">Комментарий к заказу</label><textarea class="inp" id="f-note" placeholder="Например: позвонить за час до доставки"></textarea></div>
+    <label class="consent"><input type="checkbox" id="f-ok"><span class="box"></span><span>Я соглашаюсь с <a href="#delivery">условиями оферты</a> и даю согласие на обработку персональных данных в соответствии с <a href="#privacy">политикой конфиденциальности</a> (152-ФЗ).</span></label><div class="err-t" id="ok-err"></div>
+   </div>
+  </div>
+  <aside class="co-side" id="co-side"></aside>
+ </form>`;
+}
+function coSide(){
+ const el=$("#co-side");if(!el)return;
+ const T=totals(CO.ship);
+ el.innerHTML=`<p class="eyebrow">Ваш заказ</p><div>${S.cart.map(i=>{const p=byId(i.id);return `<div class="li"><span class="ph">${gSVG(p,"front")}</span><div style="min-width:0"><div class="li-top"><div><div class="li-name">${esc(p.name)}</div><div class="li-sub">${i.size==="OS"?"One size":"Размер "+i.size} · ${i.qty} шт.</div></div><div class="mono" style="font-size:13px;white-space:nowrap">${money(p.price*i.qty)}</div></div></div></div>`}).join("")}</div>${promoHTML()}${sumHTML(T,true)}<button class="btn block wine" type="submit">Подтвердить заказ · ${money(T.total,true)}</button><p style="margin:0;font-size:12px;color:var(--mute)">После подтверждения откроется страница оплаты. Статус заказа придёт на email, SMS${$("#f-tg")&&$("#f-tg").value?" и в Telegram":""}.</p>`;
+}
+const STAT=[["Принят","Заказ создан"],["Оплачен","Платёж подтверждён"],["Собран","Упакован на складе"],["В пути","Передан в службу доставки"],["Доставлен","Готов к выдаче"]];
+let orderTimer=null;
+function pOrder(){
+ const o=S.order;
+ if(!o)return `<div class="wrap order"><h1 class="h-page">Заказов нет</h1><p class="lead">Здесь появится статус вашего заказа после оформления.</p><a class="btn" href="#catalog" style="align-self:flex-start">В каталог</a></div>`;
+ return `<div class="wrap order">
+  <div style="display:flex;flex-direction:column;gap:18px"><p class="eyebrow">Демо-заказ · ${new Date(o.at).toLocaleString("ru-RU",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</p><h1 class="h-page" style="font-size:clamp(40px,7vw,96px)">Спасибо,<br>${esc(o.name.split(" ")[0])}</h1><p class="lead">Заказ <b class="mono" style="color:var(--bone)">№ ${o.no}</b> оформлен. Подтверждение отправлено на ${esc(o.email)}. Мы сообщим о каждом изменении статуса.</p></div>
+  <div class="timeline" id="tl">${STAT.map((s,i)=>`<div class="tl${i<=o.step?" done":""}"><div class="bar"><i></i></div><b>${s[0]}</b><small>${s[1]}</small></div>`).join("")}</div>
+  <div class="notif"><p class="eyebrow">Уведомления</p><div class="notif-log" id="nlog">${o.log.map(l=>`<div><time>${l.t}</time><span>${l.m}</span></div>`).join("")}</div></div>
+  <div class="row2" style="gap:24px"><div><p class="eyebrow" style="margin-bottom:12px">Доставка</p><p style="margin:0;color:var(--bone-2)">${esc(o.ship)}<br>${esc(o.country)}, ${esc(o.city)}<br>${esc(o.addr)}</p></div><div><p class="eyebrow" style="margin-bottom:12px">Сумма</p><p style="margin:0;font-family:var(--f-mono);font-size:20px">${rub(o.total)}</p><p style="margin:4px 0 0;color:var(--mute);font-size:13px">${esc(o.pay)}</p></div></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#catalog">Продолжить покупки</a><a class="btn ghost" href="#contacts">Связаться с нами</a></div>
+ </div>`;
+}
+function runOrder(){
+ clearInterval(orderTimer);
+ const o=S.order;if(!o||o.step>=3)return;
+ orderTimer=setInterval(()=>{
+  if(!S.order||S.order.step>=3){clearInterval(orderTimer);return;}
+  S.order.step++;
+  const m=`Заказ № ${S.order.no}: ${STAT[S.order.step][0].toLowerCase()} — ${STAT[S.order.step][1].toLowerCase()}`;
+  S.order.log.push({t:new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",second:"2-digit"}),m:(S.order.step===3?"Трек-номер СДЭК 1029384756. ":"")+m});
+  save();
+  if(location.hash==="#order"){
+   $$("#tl .tl").forEach((el,i)=>el.classList.toggle("done",i<=S.order.step));
+   const l=S.order.log[S.order.log.length-1];$("#nlog").insertAdjacentHTML("beforeend",`<div><time>${l.t}</time><span>${l.m}</span></div>`);
+  }
+  toast(`<b>${STAT[S.order.step][0]}</b> · заказ № ${S.order.no}`);
+ },4200);
+}
+function pWish(){
+ const list=S.wish.map(byId).filter(Boolean);
+ return `<div class="wrap page-head"><div><p class="eyebrow">Избранное · ${list.length}</p><h1 class="h-page">Wishlist</h1></div></div><div class="wrap" style="padding-bottom:120px">${list.length?`<div class="grid-p">${list.map(card).join("")}</div>`:`<div class="empty"><h3>Пока пусто</h3><p>Нажмите на сердце на карточке товара, чтобы сохранить вещь.</p><a class="btn" href="#catalog">В каталог</a></div>`}</div>`;
+}
+function pLookbook(){
+ return `<div class="wrap page-head"><div><p class="eyebrow">Lookbook · FW26</p><h1 class="h-page">Silence<br>is loud</h1></div><p class="lead" style="max-width:38ch">Шесть образов коллекции осень-зима 2026. Нажмите на образ, чтобы перейти к вещам.</p></div>
+ <div class="wrap lb-grid">${LOOKS.map(L=>`<a class="look" href="#p-${L.top}"><div class="pic">${lookSVG(L)}</div><div class="look-cap"><span>${L.n}</span><span>${L.cap} →</span></div></a>`).join("")}</div>
+ <section class="wrap" style="padding-bottom:120px"><div class="sec-head"><div><p class="eyebrow">Shop the looks</p><h2 class="h-sec" style="font-size:clamp(28px,4vw,56px)">Вещи из lookbook</h2></div></div><div class="grid-p">${P.filter(p=>p.col==="fw26").slice(0,4).map(card).join("")}</div></section>`;
+}
+function pAbout(){
+ const p1={...byId("mute-hoodie-black")},p2={...byId("hush-bomber")};
+ return `<div class="wrap page-head"><div><p class="eyebrow">About us</p><h1 class="h-page">Shut the<br>fuck up.</h1></div><p class="lead" style="max-width:40ch">Это не грубость. Это просьба о тишине.</p></div>
+ <div class="wrap about-hero"><div class="pic">${gSVG(p1,"back",{bg:"wine"})}</div><div class="pic">${gSVG(p2,"front",{bg:"paper"})}</div></div>
+ <div class="wrap content" style="padding-top:0"><aside><p class="eyebrow">История</p></aside><div class="prose">
+  <p style="font-size:clamp(19px,1.9vw,24px);color:var(--bone);line-height:1.45">STFU появился как ответ на шум: бесконечные логотипы, крики о себе в каждой ленте и одежду, которая просит внимания. Мы решили делать наоборот.</p>
+  <p>Наши вещи не объясняют, кто вы. Это делаете вы. Плотные ткани, точные лекала, чёрный, белый и один сигнальный цвет — бордо. Символ STFU — круг, перечёркнутый линией. Закрытый рот. Знак того, что слова иногда лишние.</p>
+  <p>Мы шьём в России небольшими тиражами. Каждую модель выпускаем один раз — не больше 300 штук — и не допошиваем. Если вещь закончилась, она уходит в архив.</p>
+ </div></div>
+ <div class="wrap manifest"><div><b>Тише</b><p>Никаких логотипов на всю грудь. Символ — вышивкой тон в тон, крупный принт только на спине.</p></div><div><b>Тяжелее</b><p>Футер 480 г/м², твил 320 г/м², канвас 400 г/м². Вещи держат форму годами.</p></div><div><b>Меньше</b><p>Две коллекции в год и линейка essentials. Ограниченный тираж вместо бесконечного стока.</p></div></div>
+ ${newsletter()}`;
+}
+function contentPage(title,eyebrow,nav,body,lead){
+ return `<div class="wrap page-head"><div><p class="eyebrow">${eyebrow}</p><h1 class="h-page" style="font-size:clamp(40px,7vw,104px)">${title}</h1></div>${lead?`<p class="lead" style="max-width:40ch">${lead}</p>`:""}</div><div class="wrap content"><aside>${nav}</aside><div class="prose">${body}</div></div>`;
+}
+const infoNav=cur=>[["size-guide","Size guide"],["delivery","Доставка и оплата"],["faq","FAQ"],["contacts","Контакты"],["privacy","Конфиденциальность"]].map(([k,v])=>`<a href="#${k}" class="${k===cur?"on":""}">${v}</a>`).join("");
+function pSize(){
+ return contentPage("Size guide","Таблица размеров",infoNav("size-guide"),`
+  <h2>Верх: худи, футболки, лонгсливы</h2><p>Замеры сделаны по готовому изделию в разложенном виде. Большинство моделей STFU — oversize: если сомневаетесь, берите свой обычный размер.</p>${sizeTable("top")}
+  <h2>Низ: брюки и карго</h2>${sizeTable("pants")}
+  <h2>Как снять мерки</h2><ul><li><b>Ширина груди</b> — положите свою любимую худи на ровную поверхность и измерьте от подмышки до подмышки.</li><li><b>Длина</b> — от самой высокой точки плеча у горловины до низа изделия.</li><li><b>Талия</b> — по самой узкой части туловища, лента не должна давить.</li></ul>
+  <p class="callout">Не уверены? Напишите нам рост, вес и привычный размер в Telegram — подберём за 10 минут.</p>`,"Все замеры в сантиметрах.");
+}
+function pDelivery(){
+ return contentPage("Delivery &amp; payment","Доставка и оплата",infoNav("delivery"),`
+  <h2>Сроки и стоимость</h2><p>Отправляем заказы в течение одного рабочего дня. Цены на сайте показываются в валюте вашей страны, оплата проходит в рублях по курсу банка.</p>
+  <div class="tbl-wrap"><table class="t"><thead><tr><th>Страна</th><th>Служба</th><th>Срок</th><th>Стоимость</th><th>Бесплатно от</th></tr></thead><tbody>
+  <tr><td>Россия</td><td>СДЭК, Почта России, курьер</td><td>1–12 дней</td><td>от 350 ₽</td><td>15 000 ₽</td></tr>
+  <tr><td>Беларусь</td><td>СДЭК, EMS</td><td>4–9 дней</td><td>от 1 190 ₽</td><td>30 000 ₽</td></tr>
+  <tr><td>Казахстан</td><td>СДЭК, EMS</td><td>4–9 дней</td><td>от 1 190 ₽</td><td>30 000 ₽</td></tr>
+  <tr><td>Армения</td><td>СДЭК, EMS</td><td>5–10 дней</td><td>от 1 190 ₽</td><td>30 000 ₽</td></tr>
+  <tr><td>Узбекистан</td><td>СДЭК, EMS</td><td>5–12 дней</td><td>от 1 190 ₽</td><td>30 000 ₽</td></tr>
+  <tr><td>Кыргызстан</td><td>СДЭК, EMS</td><td>5–10 дней</td><td>от 1 190 ₽</td><td>30 000 ₽</td></tr></tbody></table></div>
+  <p>Для стран ЕАЭС таможенные пошлины не взимаются. Сумма заказа в Беларусь, Казахстан, Армению и Кыргызстан не облагается дополнительными сборами.</p>
+  <h2>Способы оплаты</h2><ul><li><b>Банковская карта</b> — МИР, Visa, Mastercard через ЮKassa (Россия) и CloudPayments (остальные страны).</li><li><b>СБП</b> — оплата по QR-коду в приложении банка, только для России.</li><li><b>Долями</b> — четыре платежа раз в две недели без переплат.</li><li><b>При получении</b> — картой или наличными в пункте СДЭК.</li></ul>
+  <h2>Примерка и возврат</h2><p>В пунктах СДЭК можно примерить заказ и оплатить только подошедшие вещи. Вернуть товар надлежащего качества можно в течение 14 дней, если сохранены бирки и товарный вид. Деньги возвращаются тем же способом, которым была оплата, в течение 10 дней.</p>`,"Шесть стран, одна валюта расчёта — рубль.");
+}
+const FAQS=[
+ ["Как выбрать размер?","Большинство моделей STFU сшиты в свободном крое. Сверьтесь с таблицей в разделе Size guide или напишите нам в Telegram свой рост, вес и привычный размер."],
+ ["Сколько идёт доставка?","По России — от 1 до 12 дней в зависимости от способа. По Москве есть доставка в день заказа. В Беларусь, Казахстан, Армению, Узбекистан и Кыргызстан — от 4 до 12 дней."],
+ ["Как отследить заказ?","После передачи заказа в службу доставки мы пришлём трек-номер на email и SMS. Если при оформлении указан Telegram, уведомления о каждом статусе придут туда."],
+ ["Можно ли вернуть вещь?","Да, в течение 14 дней с момента получения, если сохранены бирки и товарный вид. В пунктах СДЭК доступна примерка перед оплатой."],
+ ["Будет ли допошив модели, которая закончилась?","Нет. Каждая модель выходит ограниченным тиражом до 300 штук. Подпишитесь на рассылку, чтобы узнать о новом дропе первыми."],
+ ["Почему цены в тенге, а списали рубли?","Основная валюта магазина — рубль. Цены в валюте вашей страны показаны для удобства по ориентировочному курсу, итоговую сумму в вашей валюте определит банк."],
+ ["Как ухаживать за худи 480 г/м²?","Стирка при 30 °C наизнанку, без отбеливателя и без сушильной машины. Так футер сохранит плотность и не сядет."]
+];
+function pFaq(){return contentPage("FAQ","Вопросы и ответы",infoNav("faq"),`<div class="faq">${FAQS.map((f,i)=>`<details${i===0?" open":""}><summary>${f[0]}</summary><div class="a">${f[1]}</div></details>`).join("")}</div><p style="margin-top:36px">Не нашли ответ? <a href="#contacts" class="link">Напишите нам →</a></p>`)}
+function pContacts(){
+ const rows=[["Email","hello@stfu-brand.ru"],["Telegram","@stfu_support"],["Телефон","+7 495 000-00-00"],["Шоурум","Москва, ул. Большая Новодмитровская, 36 · пт–вс 12:00–21:00"]];
+ return `<div class="wrap page-head"><div><p class="eyebrow">Контакты</p><h1 class="h-page">Say less.</h1></div><p class="lead" style="max-width:38ch">Отвечаем в Telegram и на почту ежедневно с 10:00 до 22:00 по Москве.</p></div>
+ <div class="wrap contacts"><div class="c-list">${rows.map(r=>`<div><span>${r[0]}</span><strong>${r[1]}</strong><button class="copy" data-action="copy" data-v="${esc(r[1])}">Копировать</button></div>`).join("")}<p style="color:var(--mute);font-size:13px;margin-top:20px">Для оптовых заказов и коллабораций: collab@stfu-brand.ru</p></div>
+ <form id="ct-f" novalidate style="display:flex;flex-direction:column;gap:16px"><p class="eyebrow">Написать нам</p>
+  <div class="row2"><div class="fld"><label for="ct-n">Имя</label><input class="inp" id="ct-n" autocomplete="name" required><div class="err-t"></div></div><div class="fld"><label for="ct-e">Email или Telegram</label><input class="inp" id="ct-e" required><div class="err-t"></div></div></div>
+  <div class="fld"><label for="ct-t">Тема</label><select class="inp" id="ct-t"><option>Вопрос по заказу</option><option>Подбор размера</option><option>Возврат</option><option>Сотрудничество</option></select></div>
+  <div class="fld"><label for="ct-m">Сообщение</label><textarea class="inp" id="ct-m" required></textarea><div class="err-t"></div></div>
+  <button class="btn" type="submit" style="align-self:flex-start">Отправить</button></form></div>`;
+}
+function pPrivacy(){return contentPage("Privacy policy","Политика конфиденциальности",infoNav("privacy"),`
+ <p class="callout">Шаблон для согласования с юристом. Реквизиты оператора нужно заменить на реальные.</p>
+ <h2>1. Общие положения</h2><p>Настоящая политика определяет порядок обработки персональных данных пользователей сайта STFU в соответствии с Федеральным законом № 152-ФЗ «О персональных данных». Оператор — ООО «Название», ИНН 0000000000.</p>
+ <h2>2. Какие данные мы собираем</h2><ul><li>Имя, телефон, email и адрес доставки — для оформления и доставки заказа.</li><li>Имя пользователя Telegram — если вы хотите получать уведомления о статусе заказа.</li><li>Технические данные: cookie, IP-адрес, сведения о браузере — для работы сайта и аналитики.</li></ul>
+ <h2>3. Цели обработки</h2><p>Исполнение договора купли-продажи, доставка, информирование о статусе заказа, рассылка новостей (только с вашего согласия), улучшение работы сайта.</p>
+ <h2>4. Передача третьим лицам</h2><p>Данные передаются только службам доставки (СДЭК, Почта России) и платёжным операторам (ЮKassa, CloudPayments) в объёме, необходимом для исполнения заказа. Персональные данные граждан РФ хранятся на серверах, расположенных в России.</p>
+ <h2>5. Хранение и защита</h2><p>Мы используем шифрование соединения (TLS), разграничение доступа и регулярное резервное копирование. Платёжные данные карт не хранятся на сайте и обрабатываются платёжным оператором по стандарту PCI DSS.</p>
+ <h2>6. Ваши права</h2><p>Вы можете запросить сведения о своих данных, потребовать их исправления или удаления, а также отозвать согласие на рассылку, написав на privacy@stfu-brand.ru.</p>`,"Редакция от 27 ноября 2026 года.")}
+function p404(){return `<div class="wrap order"><p class="eyebrow">404</p><h1 class="h-page">Тишина.</h1><p class="lead">Такой страницы нет. Возможно, вещь ушла в архив.</p><a class="btn" href="#catalog" style="align-self:flex-start">В каталог</a></div>`}
+
+/* ---------- router ---------- */
+const app=$("#app");
+const TITLES={home:"STFU — Contemporary Streetwear",catalog:"Каталог — STFU",cart:"Корзина — STFU",checkout:"Оформление заказа — STFU",order:"Заказ — STFU",wishlist:"Избранное — STFU",lookbook:"Lookbook FW26 — STFU",about:"О бренде — STFU","size-guide":"Таблица размеров — STFU",delivery:"Доставка и оплата — STFU",faq:"FAQ — STFU",contacts:"Контакты — STFU",privacy:"Политика конфиденциальности — STFU"};
+function route(){
+ const h=(location.hash||"#home").slice(1)||"home";
+ closeAll();$("#mmenu").classList.remove("open");
+ let html,home=false,key=h;
+ if(h==="home"){html=pHome();home=true}
+ else if(h==="catalog")html=pCatalog();
+ else if(h==="catalog-fw26"){html=pCatalog("fw26");key="catalog"}
+ else if(h==="catalog-ess"){html=pCatalog("ess");key="catalog"}
+ else if(h.startsWith("p-")){html=pProduct(h.slice(2));const p=byId(h.slice(2));document.title=p?p.name+" "+p.color+" — STFU":"STFU";}
+ else html=({cart:pCart,checkout:pCheckout,order:pOrder,wishlist:pWish,lookbook:pLookbook,about:pAbout,"size-guide":pSize,delivery:pDelivery,faq:pFaq,contacts:pContacts,privacy:pPrivacy}[h]||p404)();
+ if(TITLES[key])document.title=TITLES[key];
+ app.className=home?"is-home":"";
+ app.style.animation="none";app.offsetHeight;app.style.animation="";
+ app.innerHTML=html;
+ window.scrollTo(0,0);
+ $$(".nav-l a").forEach(a=>a.classList.toggle("on",a.dataset.nav===h));
+ onScroll();
+ if(key==="catalog")renderGrid();
+ if(h==="checkout")coSide();
+ if(h==="order")runOrder();
+ if(h.startsWith("p-"))galObserve();
+}
+function galObserve(){
+ const g=$("#gal");if(!g)return;
+ g.addEventListener("scroll",()=>{const i=Math.round(g.scrollLeft/(g.firstElementChild.offsetWidth+6));$$("#gal-dots i").forEach((d,k)=>d.classList.toggle("on",k===i));},{passive:true});
+}
+function onScroll(){
+ const home=app.classList.contains("is-home");
+ $("#hdr").classList.toggle("solid",!home||window.scrollY>40);
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+window.addEventListener("hashchange",route);
+
+/* ---------- overlays ---------- */
+function openDrawer(){drawerUI();$("#drawer").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");$("#ov").classList.add("open");}
+function openModal(html){$("#modal-c").innerHTML=html;$("#modal").classList.add("open");$("#ov").classList.add("open");}
+function closeAll(){$("#drawer").classList.remove("open");$("#drawer").setAttribute("aria-hidden","true");$("#modal").classList.remove("open");$("#ov").classList.remove("open");$("#lb").classList.remove("open");}
+function lbShow(){
+ const p=PD.p;if(!p)return;
+ $("#lb-stage").classList.remove("z");
+ $("#lb-stage").innerHTML=gSVG(p,PD.views[PD.idx]);
+ $("#lb-count").textContent=(PD.idx+1)+" / "+PD.views.length+" · нажмите, чтобы приблизить";
+ $("#lb").classList.add("open");
+}
+$("#lb-stage").addEventListener("click",e=>{const s=$("#lb-stage");s.classList.toggle("z");move(e)});
+function move(e){const s=$("#lb-stage"),svg=s.querySelector("svg");if(!svg)return;const r=s.getBoundingClientRect();svg.style.transformOrigin=((e.clientX-r.left)/r.width*100)+"% "+((e.clientY-r.top)/r.height*100)+"%";}
+$("#lb-stage").addEventListener("mousemove",move);
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){closeAll();$("#mmenu").classList.remove("open");}
+ if($("#lb").classList.contains("open")){if(e.key==="ArrowRight"){PD.idx=(PD.idx+1)%PD.views.length;lbShow()}if(e.key==="ArrowLeft"){PD.idx=(PD.idx+PD.views.length-1)%PD.views.length;lbShow()}}
+});
+
+/* ---------- cart ops ---------- */
+function refreshCartViews(){
+ save();countsUI();
+ if($("#drawer").classList.contains("open"))drawerUI();
+ const h=location.hash.slice(1);
+ if(h==="cart"){const y=scrollY;app.innerHTML=pCart();scrollTo(0,y)}
+ if(h==="checkout"){if(!S.cart.length)route();else coSide();}
+}
+function addToCart(id,size){
+ const p=byId(id);const ex=S.cart.find(i=>i.id===id&&i.size===size);
+ if(ex){if(ex.qty>=p.stock[size]){toast("Больше этого размера на складе нет");return false}ex.qty++}
+ else S.cart.push({id,size,qty:1});
+ save();countsUI();return true;
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-action]");if(!a)return;
+ const act=a.dataset.action;
+ if(act==="menu"){$("#mmenu").classList.add("open");return}
+ if(act==="menu-close"){$("#mmenu").classList.remove("open");return}
+ if(act==="cart"){openDrawer();return}
+ if(act==="close-all"){closeAll();return}
+ if(act==="wish"){
+  e.preventDefault();const id=a.dataset.id,i=S.wish.indexOf(id);
+  if(i>-1)S.wish.splice(i,1);else S.wish.push(id);
+  save();countsUI();
+  const on=i===-1;$$(`[data-action="wish"][data-id="${id}"]`).forEach(b=>{b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Убрать из избранного":"В избранное")});
+  toast(on?`<b>${esc(byId(id).name)}</b> в избранном`:"Убрано из избранного",2200);
+  if(location.hash==="#wishlist")route();
+  return;
+ }
+ if(act==="col"){CF.col=a.dataset.col;location.hash=CF.col==="all"?"catalog":"catalog-"+CF.col;return}
+ if(act==="filters"){$("#filters").classList.toggle("open");return}
+ if(act==="fsize"){const s=a.dataset.s;CF.sizes.has(s)?CF.sizes.delete(s):CF.sizes.add(s);a.classList.toggle("on");a.setAttribute("aria-pressed",CF.sizes.has(s));renderGrid();return}
+ if(act==="freset"){CF.cats.clear();CF.sizes.clear();CF.inStock=false;$$("#filters input").forEach(i=>i.checked=false);$$("#filters .sz").forEach(b=>{b.classList.remove("on");b.setAttribute("aria-pressed","false")});renderGrid();return}
+ if(act==="psize"){
+  PD.size=a.dataset.s;$$("#pdp-sizes .sz").forEach(b=>b.classList.toggle("on",b===a));
+  const n=PD.p.stock[PD.size];$("#hint").textContent=n<=2?`Последние ${n} шт. в размере ${PD.size}`:"";
+  const b=$("#add");b.disabled=false;b.textContent="Add to cart";return;
+ }
+ if(act==="add"){if(!PD.size)return;if(addToCart(PD.p.id,PD.size)){toast(`<b>${esc(PD.p.name)}</b> · ${PD.size==="OS"?"One size":PD.size} — добавлено в корзину`);openDrawer();}return}
+ if(act==="sizechart"){openModal(`<h3>Таблица размеров</h3><p class="note">${esc(PD.p.name)} · ${COPY[PD.p.type].fit} Замеры по изделию, в сантиметрах.</p>${sizeTable(PD.p.type==="pants"?"pants":"top")}<p class="note" style="margin-top:18px">Подробнее о замерах — на странице <a href="#size-guide" class="link">Size guide</a></p>`);return}
+ if(act==="zoom"){PD.idx=+a.dataset.i;lbShow();return}
+ if(act==="lb-close"){$("#lb").classList.remove("open");return}
+ if(act==="lb-next"){PD.idx=(PD.idx+1)%PD.views.length;lbShow();return}
+ if(act==="lb-prev"){PD.idx=(PD.idx+PD.views.length-1)%PD.views.length;lbShow();return}
+ if(act==="qty"){const it=S.cart[+a.dataset.idx];if(!it)return;it.qty+=+a.dataset.d;if(it.qty<1)S.cart.splice(+a.dataset.idx,1);refreshCartViews();return}
+ if(act==="rm"){const it=S.cart.splice(+a.dataset.idx,1)[0];refreshCartViews();if(it)toast(`<b>${esc(byId(it.id).name)}</b> удалено из корзины`,2400);return}
+ if(act==="promo"){
+  e.preventDefault();
+  if(S.promo){S.promo=null;refreshCartViews();return}
+  const code=($("#promo-i").value||"").trim().toUpperCase();
+  const pr=PROMOS[code],T=totals();
+  if(!code){$("#promo-m").className="promo-msg err";$("#promo-m").textContent="Введите промокод";return}
+  if(!pr){$("#promo-m").className="promo-msg err";$("#promo-m").textContent="Такого промокода нет. Проверьте написание.";return}
+  if(pr.min&&T.sub<pr.min){$("#promo-m").className="promo-msg err";$("#promo-m").textContent=`Промокод действует для заказов от ${rub(pr.min)}. Добавьте товаров ещё на ${rub(pr.min-T.sub)}.`;return}
+  S.promo=code;refreshCartViews();toast(`Промокод <b>${code}</b> применён: ${pr.t.toLowerCase()}`);return;
+ }
+ if(act==="copy"){
+  const v=a.dataset.v;
+  const done=()=>{a.textContent="Скопировано";setTimeout(()=>a.textContent="Копировать",1600)};
+  try{navigator.clipboard.writeText(v).then(done,()=>{selectText(a.previousElementSibling);a.textContent="Выделено"})}catch(err){selectText(a.previousElementSibling)}
+  return;
+ }
+});
+function selectText(el){try{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}
+
+document.addEventListener("change",e=>{
+ const t=e.target;
+ if(t.id==="ctry"||t.id==="ctry-m"||t.id==="f-country"){
+  S.country=t.value;save();ctryUI();
+  const c=cc();
+  const keep=t.id==="f-country"?{n:$("#f-name").value,p:$("#f-phone").value,e:$("#f-email").value,tg:$("#f-tg").value}:null;
+  if(location.hash!=="#order")route();
+  if(keep){$("#f-name").value=keep.n;$("#f-phone").value=keep.p;$("#f-email").value=keep.e;$("#f-tg").value=keep.tg;const el=$("#f-country");if(el)el.scrollIntoView({block:"center"});}
+  toast(S.country==="RU"?"Цены в рублях. Доставка по России.":`Цены показаны в ${c.cur} по ориентировочному курсу. Оплата — в рублях.`);
+  return;
+ }
+ if(t.dataset.f==="cat"){t.checked?CF.cats.add(t.value):CF.cats.delete(t.value);renderGrid();return}
+ if(t.id==="instock"){CF.inStock=t.checked;renderGrid();return}
+ if(t.id==="sort"){CF.sort=t.value;renderGrid();return}
+ if(t.dataset.action==="lisize"){
+  const idx=+t.dataset.idx,it=S.cart[idx],ns=t.value;
+  const ex=S.cart.find((x,k)=>k!==idx&&x.id===it.id&&x.size===ns);
+  if(ex){ex.qty=Math.min(ex.qty+it.qty,byId(it.id).stock[ns]);S.cart.splice(idx,1)}else{it.size=ns;it.qty=Math.min(it.qty,byId(it.id).stock[ns])}
+  refreshCartViews();return;
+ }
+ if(t.name==="ship"){
+  CO.ship=t.value;coSide();
+  const lab=$('label[for="f-addr"]');if(lab)lab.textContent=CO.ship==="cdek"?"Адрес пункта выдачи":"Улица, дом, квартира";
+  return;
+ }
+ if(t.name==="pay"){CO.pay=t.value;return}
+});
+document.addEventListener("input",e=>{if(e.target.classList.contains("bad")){e.target.classList.remove("bad");const er=e.target.parentElement.querySelector(".err-t");if(er)er.textContent=""}});
+
+function fieldErr(id,msg){const el=$("#"+id);el.classList.add("bad");const er=el.parentElement.querySelector(".err-t");if(er)er.textContent=msg;return false}
+document.addEventListener("submit",e=>{
+ e.preventDefault();
+ const f=e.target;
+ if(f.id==="news-f"){
+  const v=$("#news-e").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$("#news-m").innerHTML='<span style="color:var(--wine)">Проверьте email: в адресе должны быть @ и домен, например name@mail.ru</span>';return}
+  f.innerHTML=`<p style="margin:0;padding:16px 0;font-size:18px">Вы в списке. Первое письмо придёт перед дропом.</p>`;$("#news-m").textContent="Демо-режим: адрес никуда не отправлен.";return;
+ }
+ if(f.id==="ct-f"){
+  let ok=true;
+  if(!$("#ct-n").value.trim())ok=fieldErr("ct-n","Как к вам обращаться?");
+  if(!$("#ct-e").value.trim())ok=fieldErr("ct-e","Укажите email или Telegram для ответа");
+  if(!$("#ct-m").value.trim())ok=fieldErr("ct-m","Напишите пару слов о вопросе");
+  if(!ok)return;
+  f.innerHTML=`<p class="eyebrow">Написать нам</p><h3 style="margin:0;font-family:var(--f-disp);font-stretch:125%;font-weight:800;font-size:28px;text-transform:uppercase">Принято</h3><p style="color:var(--bone-2);margin:0">В рабочей версии сообщение уйдёт в поддержку, ответ придёт в течение дня. Сейчас это демо: сообщение никуда не отправлено.</p>`;return;
+ }
+ if(f.id==="co-f"){
+  let ok=true;
+  const name=$("#f-name").value.trim(),phone=$("#f-phone").value.trim(),email=$("#f-email").value.trim(),city=$("#f-city").value.trim(),addr=$("#f-addr").value.trim();
+  if(name.length<2)ok=fieldErr("f-name","Укажите имя и фамилию получателя");
+  if(phone.replace(/\D/g,"").length<9)ok=fieldErr("f-phone","Номер слишком короткий. Пример: +7 900 000-00-00");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))ok=fieldErr("f-email","Проверьте email, например name@mail.ru");
+  if(!city)ok=fieldErr("f-city","Укажите город доставки");
+  if(!addr)ok=fieldErr("f-addr",CO.ship==="cdek"?"Укажите пункт выдачи":"Укажите адрес доставки");
+  if(!$("#f-ok").checked){$("#ok-err").textContent="Нужно согласие с офертой и политикой обработки данных";ok=false}else $("#ok-err").textContent="";
+  if(!ok){const b=$(".bad")||$("#f-ok");if(b)b.scrollIntoView({behavior:"smooth",block:"center"});return}
+  const T=totals(CO.ship);const pays=S.country==="RU"?PAY.RU:PAY.INT;
+  const now=new Date();
+  S.order={no:String(Math.floor(100000+Math.random()*899999)),at:now.toISOString(),name,email,city,addr,country:cc().name,ship:T.method.n,pay:(pays.find(x=>x.id===CO.pay)||pays[0]).n,total:T.total,step:CO.pay==="cod"?0:0,log:[{t:now.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",second:"2-digit"}),m:`Заказ принят. Письмо отправлено на ${esc(email)}`}]};
+  S.cart=[];S.promo=null;save();countsUI();
+  location.hash="order";
+  toast("<b>Заказ оформлен.</b> Следите за статусом на этой странице");
+ }
+});
+
+/* drag-scroll for lookbook strip */
+let drag=null;
+document.addEventListener("pointerdown",e=>{const s=e.target.closest(".strip");if(!s||e.pointerType!=="mouse")return;drag={s,x:e.clientX,l:s.scrollLeft,moved:false}});
+document.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;drag.s.scrollLeft=drag.l-dx});
+document.addEventListener("pointerup",()=>{if(drag&&drag.moved){const s=drag.s;s.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation()},{capture:true,once:true})}drag=null});
+
+/* boot */
+ctryUI();countsUI();route();
+if(detected&&S.country!=="RU")setTimeout(()=>toast(`Мы определили вашу страну: <b>${cc().name}</b>. Цены показаны в ${cc().cur}.`,5200),900);
+})();
+</script>
+
+</body>
+</html>
